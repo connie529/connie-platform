@@ -81,7 +81,12 @@
                                                                                                                                                                                                                                                                                               const email = document.getElementById("email").value.trim();
                                                                                                                                                                                                                                                                                                   const country = document.getElementById("country").value.trim();
                                                                                                                                                                                                                                                                                                       const password = document.getElementById("password").value;
+const confirmPassword = document.getElementById("confirmPassword").value;
 
+if (password !== confirmPassword) {
+  result.textContent = "Passwords do not match. Please try again.";
+  return;
+}
                                                                                                                                                                                                                                                                                                           try {
                                                                                                                                                                                                                                                                                                                 const { data, error } = await supabase.auth.signUp({
                                                                                                                                                                                                                                                                                                                         email,
