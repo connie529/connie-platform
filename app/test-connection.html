@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>√CONNIE Connection Test</title>
+      </head>
+      <body>
+        <h1>√CONNIE</h1>
+          <p>Testing database connection...</p>
+            <p id="result">Please wait...</p>
+
+                    
+          <script type="module">
+            import { supabase } from "./supabase-config.js";
+            
+              const result = document.getElementById("result");
+              
+                supabase.auth.getSession()
+                    .then(({ error }) => {
+                          if (error) {
+                                  result.textContent = "Connection error: " + error.message;
+                                        } else {
+                                                result.textContent = "Supabase connection successful!";
+                                                      }
+                                                          })
+                                                              .catch(error => {
+                                                                    result.textContent = "Connection failed: " + error.message;
+                                                                        });
+                                                                        </script>
+                                                                        </body>
+                                                                                                                                      </html>
