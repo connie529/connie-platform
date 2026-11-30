@@ -88,7 +88,11 @@ if (password !== confirmPassword) {
   result.textContent = "Passwords do not match. Please try again.";
   return;
 }
-                                                                                                                                                                                                                                                                                                          try {
+               
+if (password.length < 8) {
+  result.textContent = "Password must contain at least 8 characters.";
+  return;
+}                                                                                                                                                                                                                                                                                           try {
                                                                                                                                                                                                                                                                                                                 const { data, error } = await supabase.auth.signUp({
                                                                                                                                                                                                                                                                                                                         email,
                                                                                                                                                                                                                                                                                                                                 password,
