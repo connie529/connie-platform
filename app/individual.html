@@ -133,12 +133,46 @@ if (password.length < 8) {
                                                                                                                                                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                                                                                                                                                               });
+  
+// Switch to the login form
+document.getElementById("showLogin").addEventListener("click", () => {
+  document.getElementById("loginSection").hidden = false;
+});
+
+// Switch back from login
+document.getElementById("showRegister").addEventListener("click", () => {
+  document.getElementById("loginSection").hidden = true;
+});
+
+// Handle login
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const loginResult = document.getElementById("loginResult");
+
+  loginResult.textContent = "Signing in...";
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    loginResult.textContent = error.message;
+    return;
+  }
+
+  loginResult.textContent = "Login successful! Welcome to √CONNIE.";
+});
+  
 
                                                                                                                                                                                                                                                                                                                                                                                                                     if (error) throw error;
 
                                                                                                                                                                                                                                                                                                                                                                                                                           result.textContent = data.session
                                                                                                                                                                                                                                                                                                                                                                                                                                   ? "Account created successfully!"
-                                                                                                                                                                                                                                                                                                                                                                                                                                          : "Registration received! Please check your email for confirmation.";
+                                                                                                                                                                                                                                                                                                                                                                                                                                          : "Registration recueived! Please check your email for confirmation.";
 
                                                                                                                                                                                                                                                                                                                                                                                                                                               } catch (error) {
                                                                                                                                                                                                                                                                                                                                                                                                                                                     result.textContent = "Registration error: " + error.message;
