@@ -156,6 +156,8 @@ document.getElementById("showLogin").addEventListener("click", () => {
 // Switch back from login
 document.getElementById("showRegister").addEventListener("click", () => {
   document.getElementById("loginSection").hidden = true;
+  document.getElementById("registerForm").hidden = false;
+  document.getElementById("showLogin").parentElement.hidden = false;
 });
 
 // Handle login
