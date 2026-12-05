@@ -200,7 +200,10 @@
 
       <p id="uploadMessage"></p>
     </section>
-  
+      <section class="welcome">
+      <h2 id="welcomeMessage">Welcome to √CONNIE!</h2>
+      <p>Your CONNIE ID: <span id="connieId" class="connie-id"></span></p>
+    </section>
     <section class="modules">
 
       <div class="module">
@@ -513,11 +516,15 @@ likeButton.disabled = true;
             document.getElementById("connieId").textContent =
         profile.connie_id;
     }
-const { data: avatarProfile } = await supabase
+const { data: avatarProfile, error: avatarError } = await supabase
   .from("profiles")
   .select("avatar_path")
   .eq("id", user.id)
   .single();
+if (avatarError) {
+  uploadMessage.textContent =
+    "Profile picture record error: " + avatarError.message;
+}
 
 if (avatarProfile?.avatar_path) {
   const { data: signedImage, error: imageError } =
