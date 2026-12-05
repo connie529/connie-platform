@@ -283,9 +283,9 @@ async function loadPosts() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    postsContainer.textContent = "Could not load posts.";
-    return;
-  }
+  postsContainer.textContent = "Could not load posts: " + error.message;
+  return;
+}
 
   postsContainer.replaceChildren();
 
