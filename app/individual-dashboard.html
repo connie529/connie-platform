@@ -513,7 +513,22 @@ likeButton.disabled = true;
             document.getElementById("connieId").textContent =
         profile.connie_id;
     }
+const { data: avatarProfile } = await supabase
+  .from("profiles")
+  .select("avatar_path")
+  .eq("id", user.id)
+  .single();
 
+if (avatarProfile?.avatar_path) {
+  const { data: signedImage } = await supabase.storage
+    .from("profile-pictures")
+    .createSignedUrl(avatarProfile.avatar_path, 3600);
+
+  if (signedImage?.signedUrl) {
+    profilePreview.src = signedImage.signedUrl;
+    profilePreview.style.display = "block";
+  }
+}
     await loadPosts();
   }
 </script>
