@@ -260,9 +260,9 @@
       });
 
     if (error) {
-      postMessage.textContent = "Could not publish your post. Please try again.";
-      return;
-    }
+  postMessage.textContent = "Could not publish: " + error.message;
+  return;
+}
 
     postContent.value = "";
     postMessage.textContent = "Your post was published successfully!";
