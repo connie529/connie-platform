@@ -520,9 +520,15 @@ const { data: avatarProfile } = await supabase
   .single();
 
 if (avatarProfile?.avatar_path) {
-  const { data: signedImage } = await supabase.storage
+  const { data: signedImage, error: imageError } =
+  await supabase.storage
     .from("profile-pictures")
     .createSignedUrl(avatarProfile.avatar_path, 3600);
+
+if (imageError) {
+  uploadMessage.textContent =
+    "Picture loading error: " + imageError.message;
+}
 
   if (signedImage?.signedUrl) {
     profilePreview.src = signedImage.signedUrl;
