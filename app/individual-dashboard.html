@@ -295,11 +295,8 @@ async function loadPosts() {
   }
 
   for (const post of posts) {
-const { data: author } = await supabase
-  .from("profiles")
-  .select("full_name")
-  .eq("id", post.user_id)
-  .single();
+const { data: author } = await supabase.from("public_profiles")
+  .select("full_name").eq("id", post.user_id).single();
 const { count } = await supabase
   .from("post_likes")
   .select("*", { count: "exact", head: true })
