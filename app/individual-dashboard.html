@@ -190,11 +190,13 @@
 
   <div class="post-composer">
     <h3>Share something with your community</h3>
-    <textarea placeholder="What's on your mind?"></textarea>
+    <textarea id="postContent" placeholder="What's on your mind?"></textarea>
     <p>
-      <button type="button">Create Post</button>
+      <button type="button" id="createPostButton">Create Post</button>
     </p>
   </div>
+  <p id="postMessage" role="status"></p>
+<div id="postsContainer"></div>
 
   <div class="post-card">
     <h3>Welcome to √CONNIE!</h3>
@@ -213,7 +215,34 @@
 
 <script type="module">
   import { supabase } from "./supabase-config.js";
+  
+  const createPostButton = document.getElementById("createPostButton");
+  const postContent = document.getElementById("postContent");
+  const postsContainer = document.getElementById("postsContainer");
+  const postMessage = document.getElementById("postMessage");
 
+  createPostButton.addEventListener("click", () => {
+    const content = postContent.value.trim();
+
+    if (!content) {
+      postMessage.textContent = "Please write something first.";
+      return;
+    }
+
+    const post = document.createElement("div");
+    post.className = "post-card";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = content;
+
+    post.appendChild(paragraph);
+    postsContainer.prepend(post);
+
+    postContent.value = "";
+    postMessage.textContent = "Your post has been added!";
+  });
+  
+  
   const { data: { user }, error } = await supabase.auth.getUser();
 
   if (error || !user) {
