@@ -7,6 +7,43 @@
   <title>√CONNIE - Individual Dashboard</title>
 
   <style>
+    
+.feed {
+  margin-top: 25px;
+}
+
+.feed h2 {
+  color: #10243a;
+}
+
+.post-composer,
+.post-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #e1e7ee;
+}
+
+.post-composer textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border: 1px solid #d1dbe5;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  resize: vertical;
+}
+
+.post-card h3 {
+  color: #16834a;
+}
+
+.post-card p {
+  color: #526477;
+  line-height: 1.5;
+}
+    
     * {
       box-sizing: border-box;
     }
@@ -87,6 +124,15 @@
       padding: 25px;
       color: #526477;
     }
+    .post-composer button {
+  background: #16834a;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+    }
   </style>
 </head>
 
@@ -139,6 +185,26 @@
 
     </section>
 
+<section class="feed">
+  <h2>🏠 CONNIE Home Feed</h2>
+
+  <div class="post-composer">
+    <h3>Share something with your community</h3>
+    <textarea placeholder="What's on your mind?"></textarea>
+    <p>
+      <button type="button">Create Post</button>
+    </p>
+  </div>
+
+  <div class="post-card">
+    <h3>Welcome to √CONNIE!</h3>
+    <p>
+      This is your space to connect, communicate and collaborate.
+      Share your ideas, experiences and achievements.
+    </p>
+  </div>
+</section>
+    
   </main>
 
   <footer>
