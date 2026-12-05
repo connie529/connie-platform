@@ -7,6 +7,17 @@
   <title>√CONNIE - Individual Dashboard</title>
 
   <style>
+.profile-picture {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e8edf3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
     
 .feed {
   margin-top: 25px;
@@ -296,6 +307,10 @@ const { count } = await supabase
     const card = document.createElement("div");
     card.className = "post-card";
 const authorName = document.createElement("strong");
+const profilePicture = document.createElement("div");
+profilePicture.className = "profile-picture";
+profilePicture.textContent = "👤";
+card.appendChild(profilePicture);
 authorName.textContent = author?.full_name || "CONNIE Member";
 card.appendChild(authorName);
     const paragraph = document.createElement("p");
