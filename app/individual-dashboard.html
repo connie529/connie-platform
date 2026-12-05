@@ -268,7 +268,7 @@ async function loadPosts() {
 
   const { data: posts, error } = await supabase
     .from("posts")
-    .select("content, created_at")
+    .select("content, created_at, user_id")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -283,10 +283,17 @@ async function loadPosts() {
     return;
   }
 
-  posts.forEach((post) => {
+  for (const post of posts) {
+const { data: author } = await supabase
+  .from("profiles")
+  .select("full_name")
+  .eq("id", post.user_id)
+  .single();
     const card = document.createElement("div");
     card.className = "post-card";
-
+const authorName = document.createElement("strong");
+authorName.textContent = author?.full_name || "CONNIE Member";
+card.appendChild(authorName);
     const paragraph = document.createElement("p");
     paragraph.textContent = post.content;
 
@@ -297,7 +304,7 @@ async function loadPosts() {
     card.appendChild(date);
 
     postsContainer.appendChild(card);
-  });
+}
 }
   const { data: { user }, error } = await supabase.auth.getUser();
 
