@@ -255,7 +255,7 @@
 
     postContent.value = "";
     postMessage.textContent = "Your post was published successfully!";
-
+await loadPosts();
   } catch (error) {
     postMessage.textContent = "Network error. Please try again.";
   } finally {
@@ -263,6 +263,42 @@
   }
 });
 
+async function loadPosts() {
+  postsContainer.textContent = "Loading posts...";
+
+  const { data: posts, error } = await supabase
+    .from("posts")
+    .select("content, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    postsContainer.textContent = "Could not load posts.";
+    return;
+  }
+
+  postsContainer.replaceChildren();
+
+  if (posts.length === 0) {
+    postsContainer.textContent = "No posts yet. Be the first to share!";
+    return;
+  }
+
+  posts.forEach((post) => {
+    const card = document.createElement("div");
+    card.className = "post-card";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = post.content;
+
+    const date = document.createElement("small");
+    date.textContent = new Date(post.created_at).toLocaleString();
+
+    card.appendChild(paragraph);
+    card.appendChild(date);
+
+    postsContainer.appendChild(card);
+  });
+}
   const { data: { user }, error } = await supabase.auth.getUser();
 
   if (error || !user) {
@@ -280,9 +316,11 @@
     } else {
       document.getElementById("welcomeMessage").textContent =
         "Welcome, " + profile.full_name + "!";
-      document.getElementById("connieId").textContent =
+            document.getElementById("connieId").textContent =
         profile.connie_id;
     }
+
+    await loadPosts();
   }
 </script>
 
