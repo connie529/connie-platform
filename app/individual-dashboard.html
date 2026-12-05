@@ -268,7 +268,7 @@ async function loadPosts() {
 
   const { data: posts, error } = await supabase
     .from("posts")
-    .select("content, created_at, user_id")
+    .select("id, content, created_at, user_id")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -289,6 +289,10 @@ const { data: author } = await supabase
   .select("full_name")
   .eq("id", post.user_id)
   .single();
+const { count } = await supabase
+  .from("post_likes")
+  .select("*", { count: "exact", head: true })
+  .eq("post_id", post.id);
     const card = document.createElement("div");
     card.className = "post-card";
 const authorName = document.createElement("strong");
@@ -302,8 +306,56 @@ card.appendChild(authorName);
 
     card.appendChild(paragraph);
     card.appendChild(date);
+const likeCount = document.createElement("span");
+likeCount.textContent = ` ${count ?? 0} likes`;
+card.appendChild(likeCount);
 
-    postsContainer.appendChild(card);
+const likeButton = document.createElement("button");
+likeButton.textContent = "❤️ Like";
+likeButton.type = "button";
+card.appendChild(likeButton);
+const { data: { user: currentUser } } =
+  await supabase.auth.getUser();
+
+if (currentUser) {
+  const { data: existingLike } = await supabase
+    .from("post_likes")
+    .select("id")
+    .eq("post_id", post.id)
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (existingLike) {
+    likeButton.textContent = "❤️ Liked";
+    likeButton.disabled = true;
+  }
+}
+likeButton.addEventListener("click", async () => {
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    alert("Please log in to like posts.");
+    return;
+  }
+
+  const { error } = await supabase
+    .from("post_likes")
+    .insert({
+      post_id: post.id,
+      user_id: user.id
+    });
+
+  if (error) {
+    alert("You may have already liked this post.");
+    return;
+  }
+
+  likeButton.textContent = "❤️ Liked";
+likeCount.textContent = ` ${(count ?? 0) + 1} likes`;
+likeButton.disabled = true;
+});
+   
+ postsContainer.appendChild(card);
 }
 }
   const { data: { user }, error } = await supabase.auth.getUser();
