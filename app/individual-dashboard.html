@@ -100,9 +100,9 @@
   <main>
 
     <section class="welcome">
-      <h2>Welcome to √CONNIE!</h2>
+      <h2 id="welcomeMessage">Welcome to √CONNIE!</h2>
       <p>Your personal and professional world starts here.</p>
-      <p>Your CONNIE ID: <span class="connie-id">Loading...</span></p>
+      <p>Your CONNIE ID: <span class="connie-id" id="connieId">Loading...</span></p>
     </section>
 
     <section class="modules">
@@ -144,6 +144,32 @@
   <footer>
     <p>√CONNIE — Building connections without borders.</p>
   </footer>
+
+<script type="module">
+  import { supabase } from "./supabase-config.js";
+
+  const { data: { user }, error } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    window.location.href = "individual.html";
+  } else {
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("full_name, connie_id")
+      .eq("id", user.id)
+      .single();
+
+    if (profileError) {
+      document.getElementById("connieId").textContent =
+        "Profile could not be loaded.";
+    } else {
+      document.getElementById("welcomeMessage").textContent =
+        "Welcome, " + profile.full_name + "!";
+      document.getElementById("connieId").textContent =
+        profile.connie_id;
+    }
+  }
+</script>
 
 </body>
 </html>
