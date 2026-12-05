@@ -7,6 +7,27 @@
   <title>√CONNIE - Individual Dashboard</title>
 
   <style>
+.profile-upload {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border: 1px solid #e1e7ee;
+}
+
+.profile-upload h2 {
+  color: #10243a;
+}
+
+.profile-upload button {
+  background: #16834a;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 12px;
+}
 .profile-picture {
   width: 40px;
   height: 40px;
@@ -145,7 +166,8 @@
   font-weight: bold;
     }
   </style>
-</head>
+ 
+ </head>
 
 <body>
 
@@ -156,12 +178,29 @@
 
   <main>
 
-    <section class="welcome">
-      <h2 id="welcomeMessage">Welcome to √CONNIE!</h2>
-      <p>Your personal and professional world starts here.</p>
-      <p>Your CONNIE ID: <span class="connie-id" id="connieId">Loading...</span></p>
-    </section>
+    <section class="profile-upload">
+      <h2>My Profile Picture</h2>
 
+      <img
+        id="profilePreview"
+        src=""
+        alt="Profile picture preview"
+        style="display:none; width:100px; height:100px; border-radius:50%; object-fit:cover;"
+      >
+
+      <input
+        type="file"
+        id="profilePictureInput"
+        accept="image/jpeg,image/png,image/webp"
+      >
+
+      <button type="button" id="uploadProfilePicture">
+        Upload Profile Picture
+      </button>
+
+      <p id="uploadMessage"></p>
+    </section>
+  
     <section class="modules">
 
       <div class="module">
@@ -228,6 +267,90 @@
   import { supabase } from "./supabase-config.js";
   
   const createPostButton = document.getElementById("createPostButton");
+const profilePictureInput = document.getElementById("profilePictureInput");
+const uploadProfilePicture = document.getElementById("uploadProfilePicture");
+const profilePreview = document.getElementById("profilePreview");
+const uploadMessage = document.getElementById("uploadMessage");
+
+profilePictureInput.addEventListener("change", () => {
+  const file = profilePictureInput.files[0];
+
+  if (!file) {
+    return;
+  }
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    uploadMessage.textContent =
+      "Please select a JPG, PNG, or WebP image.";
+    profilePictureInput.value = "";
+    return;
+  }
+
+  profilePreview.src = URL.createObjectURL(file);
+  profilePreview.style.display = "block";
+  uploadMessage.textContent = "Picture selected. Ready to upload!";
+});
+uploadProfilePicture.addEventListener("click", async () => {
+  const file = profilePictureInput.files[0];
+
+  if (!file) {
+    uploadMessage.textContent = "Please select a picture first.";
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    uploadMessage.textContent = "Picture must be smaller than 2 MB.";
+    return;
+  }
+
+  uploadProfilePicture.disabled = true;
+  uploadMessage.textContent = "Uploading picture...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabase.auth.getUser();
+
+    if (authError || !user) {
+      uploadMessage.textContent = "Please log in first.";
+      return;
+    }
+
+    const filePath = `${user.id}/${Date.now()}-${file.name}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from("profile-pictures")
+      .upload(filePath, file);
+
+    if (uploadError) {
+      uploadMessage.textContent = "Upload failed: " + uploadError.message;
+      return;
+    }
+
+    const { error: profileError } = await supabase
+      .from("profiles")
+      .update({ avatar_path: filePath })
+      .eq("id", user.id);
+
+    if (profileError) {
+      uploadMessage.textContent =
+        "Picture uploaded, but profile update failed: " +
+        profileError.message;
+      return;
+    }
+
+    uploadMessage.textContent = "Profile picture saved successfully!";
+  } catch (error) {
+    uploadMessage.textContent = "Something went wrong. Please try again.";
+  } finally {
+    uploadProfilePicture.disabled = false;
+  }
+});
   const postContent = document.getElementById("postContent");
   const postsContainer = document.getElementById("postsContainer");
   const postMessage = document.getElementById("postMessage");
