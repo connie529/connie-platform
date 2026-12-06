@@ -286,7 +286,11 @@
   const viewConnections = document.getElementById("viewConnections");
 
 viewConnections.addEventListener("click", () => {
-  alert("Welcome to CONNIE Connections! Member discovery is coming soon.");
+  const connectionsSection =
+    document.getElementById("connectionsSection");
+
+  connectionsSection.style.display = "block";
+  connectionsSection.scrollIntoView({ behavior: "smooth" });
 });
 const profilePictureInput = document.getElementById("profilePictureInput");
 const uploadProfilePicture = document.getElementById("uploadProfilePicture");
