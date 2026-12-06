@@ -297,6 +297,78 @@ const uploadProfilePicture = document.getElementById("uploadProfilePicture");
 const profilePreview = document.getElementById("profilePreview");
 const uploadMessage = document.getElementById("uploadMessage");
 
+const memberSearch = document.getElementById("memberSearch");
+const memberResults = document.getElementById("memberResults");
+
+memberSearch.addEventListener("input", async () => {
+  const term = memberSearch.value.trim();
+
+  if (term.length < 2) {
+    memberResults.textContent =
+      "Type at least 2 characters to search.";
+    return;
+  }
+
+  memberResults.textContent = "Searching members...";
+
+  const { data: names, error: nameError } = await supabase
+    .from("member_directory")
+    .select("id, full_name, username, connie_id")
+    .ilike("full_name", `%${term}%`)
+    .limit(10);
+
+  const { data: usernames, error: usernameError } = await supabase
+    .from("member_directory")
+    .select("id, full_name, username, connie_id")
+    .ilike("username", `%${term}%`)
+    .limit(10);
+
+  const { data: ids, error: idError } = await supabase
+    .from("member_directory")
+    .select("id, full_name, username, connie_id")
+    .ilike("connie_id", `%${term}%`)
+    .limit(10);
+
+  if (nameError || usernameError || idError) {
+    memberResults.textContent = "Search failed. Please try again.";
+    return;
+  }
+
+  const members = [
+    ...(names || []),
+    ...(usernames || []),
+    ...(ids || [])
+  ];
+
+  const uniqueMembers = [
+    ...new Map(members.map(member => [member.id, member])).values()
+  ];
+
+  memberResults.replaceChildren();
+
+  if (uniqueMembers.length === 0) {
+    memberResults.textContent = "No members found.";
+    return;
+  }
+
+  uniqueMembers.forEach(member => {
+    const card = document.createElement("div");
+    card.className = "post-card";
+
+    const name = document.createElement("h3");
+    name.textContent = member.full_name;
+
+    const username = document.createElement("p");
+    username.textContent = "Username: @" + member.username;
+
+    const connieId = document.createElement("p");
+    connieId.textContent = "CONNIE ID: " + member.connie_id;
+
+    card.append(name, username, connieId);
+    memberResults.appendChild(card);
+  });
+});
+
 profilePictureInput.addEventListener("change", () => {
   const file = profilePictureInput.files[0];
 
