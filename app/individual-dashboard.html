@@ -371,7 +371,43 @@ memberSearch.addEventListener("input", async () => {
     const requestButton = document.createElement("button");
 requestButton.type = "button";
 requestButton.textContent = "🤝 Send Connection Request";
+requestButton.addEventListener("click", async () => {
+  requestButton.disabled = true;
+  requestButton.textContent = "Sending...";
 
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    requestButton.disabled = false;
+    requestButton.textContent = "🤝 Send Connection Request";
+    alert("Please log in first.");
+    return;
+  }
+
+  if (user.id === member.id) {
+    requestButton.disabled = false;
+    requestButton.textContent = "🤝 Send Connection Request";
+    alert("You cannot send a request to yourself.");
+    return;
+  }
+
+  const { error } = await supabase
+    .from("connections")
+    .insert({
+      requester_id: user.id,
+      receiver_id: member.id
+    });
+
+  if (error) {
+    requestButton.disabled = false;
+    requestButton.textContent = "🤝 Send Connection Request";
+    alert("Request could not be sent. It may already exist.");
+    return;
+  }
+
+  requestButton.textContent = "Request Sent ✓";
+});
 card.append(name, username, connieId, requestButton);
 memberResults.appendChild(card);
   });
