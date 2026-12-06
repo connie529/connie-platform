@@ -217,9 +217,12 @@
       </div>
 
       <div class="module">
-        <h3>🤝 Connections</h3>
-        <p>Meet and connect</p>
-      </div>
+  <h3>🤝 Connections</h3>
+  <p>Meet and connect</p>
+  <button type="button" id="viewConnections">
+    View Connections
+  </button>
+</div>
 
       <div class="module">
         <h3>💬 Messages</h3>
@@ -269,7 +272,11 @@
 <script type="module">
   import { supabase } from "./supabase-config.js";
   
-  const createPostButton = document.getElementById("createPostButton");
+  const viewConnections = document.getElementById("viewConnections");
+
+viewConnections.addEventListener("click", () => {
+  alert("Welcome to CONNIE Connections! Member discovery is coming soon.");
+});
 const profilePictureInput = document.getElementById("profilePictureInput");
 const uploadProfilePicture = document.getElementById("uploadProfilePicture");
 const profilePreview = document.getElementById("profilePreview");
