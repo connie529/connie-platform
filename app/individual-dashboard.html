@@ -368,8 +368,12 @@ memberSearch.addEventListener("input", async () => {
     const connieId = document.createElement("p");
     connieId.textContent = "CONNIE ID: " + member.connie_id;
 
-    card.append(name, username, connieId);
-    memberResults.appendChild(card);
+    const requestButton = document.createElement("button");
+requestButton.type = "button";
+requestButton.textContent = "🤝 Send Connection Request";
+
+card.append(name, username, connieId, requestButton);
+memberResults.appendChild(card);
   });
 });
 
