@@ -225,12 +225,16 @@
 </div><section class="feed" id="connectionsSection" style="display:none;">
   <h2>🤝 Discover Members</h2>
 
+  <form id="memberSearchForm" onsubmit="return false;">
   <input
-    type="text"
+    type="search"
     id="memberSearch"
     placeholder="Search by name, username or CONNIE ID"
+    enterkeyhint="search"
+    autocomplete="off"
     style="width:100%; padding:12px; margin-bottom:12px;"
   >
+</form>
 
   <div id="memberResults"></div>
 </section>
