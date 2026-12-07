@@ -730,6 +730,50 @@ if (imageError) {
   }
 }
     await loadPosts();
+
+const incomingRequests = document.getElementById("incomingRequests");
+
+incomingRequests.textContent = "Checking incoming requests...";
+
+const { data: requests, error: requestsError } = await supabase
+  .from("connections")
+  .select("id, requester_id, created_at")
+  .eq("receiver_id", user.id)
+  .eq("status", "pending")
+  .order("created_at", { ascending: false });
+
+if (requestsError) {
+  incomingRequests.textContent =
+    "Could not load requests: " + requestsError.message;
+} else if (!requests || requests.length === 0) {
+  incomingRequests.textContent = "No incoming requests yet.";
+} else {
+  incomingRequests.replaceChildren();
+
+  for (const request of requests) {
+    const { data: sender, error: senderError } = await supabase
+      .from("member_directory")
+      .select("full_name, username, connie_id")
+      .eq("id", request.requester_id)
+      .single();
+
+    const card = document.createElement("div");
+    card.className = "post-card";
+
+    const name = document.createElement("h3");
+    name.textContent = sender?.full_name || "CONNIE Member";
+
+    const username = document.createElement("p");
+    username.textContent = "@" + (sender?.username || "");
+
+    const connieId = document.createElement("p");
+    connieId.textContent = "CONNIE ID: " + (sender?.connie_id || "");
+
+    card.append(name, username, connieId);
+    incomingRequests.appendChild(card);
+  }
+}
+
   }
 </script>
 
