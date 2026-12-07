@@ -575,8 +575,46 @@ if (requestsError) {
     const id = document.createElement("p");
     id.textContent = "CONNIE ID: " + (sender?.connie_id || "");
 
-    card.append(name, username, id);
-    incomingRequests.appendChild(card);
+    
+const acceptButton = document.createElement("button");
+acceptButton.type = "button";
+acceptButton.textContent = "✅ Accept";
+
+const declineButton = document.createElement("button");
+declineButton.type = "button";
+declineButton.textContent = "❌ Decline";
+
+acceptButton.addEventListener("click", async () => {
+  const { error } = await supabase
+    .from("connections")
+    .update({ status: "accepted" })
+    .eq("id", request.id);
+
+  if (error) {
+    alert("Could not accept request: " + error.message);
+    return;
+  }
+
+  card.textContent = "🎉 Connection accepted!";
+});
+
+declineButton.addEventListener("click", async () => {
+  const { error } = await supabase
+    .from("connections")
+    .update({ status: "declined" })
+    .eq("id", request.id);
+
+  if (error) {
+    alert("Could not decline request: " + error.message);
+    return;
+  }
+
+  card.textContent = "Connection request declined.";
+});
+
+card.append(name, username, connieId, acceptButton, declineButton);
+incomingRequests.appendChild(card);
+
   }
 }
 
