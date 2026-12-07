@@ -262,8 +262,22 @@
   <hr style="margin:25px 0;">
 
   <div id="messageArea">
-    Select a connection to start messaging.
-  </div>
+  <h3>Select a connection to start messaging.</h3>
+
+  <div id="chatMessages"></div>
+
+  <textarea
+    id="messageInput"
+    placeholder="Write your message..."
+    style="width:100%; min-height:80px; padding:12px;"
+  ></textarea>
+
+  <button type="button" id="sendMessageButton">
+    Send Message
+  </button>
+
+  <p id="messageStatus"></p>
+</div>
 </section>
 
       <div class="module">
