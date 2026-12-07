@@ -397,12 +397,14 @@ async function loadMessageConnections() {
     button.textContent =
       "💬 " + member.full_name + " (@" + member.username + ")";
 
-    button.addEventListener("click", () => {
-      selectedReceiverId = otherUserId;
+    button.addEventListener("click", async () => {
+  selectedReceiverId = otherUserId;
 
-      document.getElementById("messageStatus").textContent =
-        "Conversation selected: " + member.full_name;
-    });
+  document.getElementById("messageStatus").textContent =
+    "Conversation selected: " + member.full_name;
+
+  await loadConversation();
+});
 
     conversationList.appendChild(button);
   }
@@ -416,6 +418,92 @@ viewMessages.addEventListener("click", () => {
   messagesSection.style.display = "block";
   messagesSection.scrollIntoView({ behavior: "smooth" });
 });
+async function loadConversation() {
+  const chatMessages = document.getElementById("chatMessages");
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user || !selectedReceiverId) return;
+
+  chatMessages.textContent = "Loading messages...";
+
+  const { data: messages, error } = await supabase
+    .from("messages")
+    .select("id, sender_id, receiver_id, content, created_at")
+    .or(
+      `and(sender_id.eq.${user.id},receiver_id.eq.${selectedReceiverId}),and(sender_id.eq.${selectedReceiverId},receiver_id.eq.${user.id})`
+    )
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    chatMessages.textContent = "Could not load messages: " + error.message;
+    return;
+  }
+
+  chatMessages.replaceChildren();
+
+  if (!messages || messages.length === 0) {
+    chatMessages.textContent = "No messages yet. Say hello! 👋";
+    return;
+  }
+
+  messages.forEach(message => {
+    const item = document.createElement("p");
+
+    item.textContent =
+      (message.sender_id === user.id ? "You: " : "Member: ") +
+      message.content;
+
+    chatMessages.appendChild(item);
+  });
+}
+
+document.getElementById("sendMessageButton")
+  .addEventListener("click", async () => {
+    const messageInput = document.getElementById("messageInput");
+    const messageStatus = document.getElementById("messageStatus");
+    const content = messageInput.value.trim();
+
+    if (!selectedReceiverId) {
+      messageStatus.textContent = "Please select a connection first.";
+      return;
+    }
+
+    if (!content) {
+      messageStatus.textContent = "Please write a message first.";
+      return;
+    }
+
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      messageStatus.textContent = "Please log in first.";
+      return;
+    }
+
+    const sendButton = document.getElementById("sendMessageButton");
+    sendButton.disabled = true;
+    messageStatus.textContent = "Sending...";
+
+    const { error } = await supabase
+      .from("messages")
+      .insert({
+        sender_id: user.id,
+        receiver_id: selectedReceiverId,
+        content: content
+      });
+
+    sendButton.disabled = false;
+
+    if (error) {
+      messageStatus.textContent = "Message failed: " + error.message;
+      return;
+    }
+
+    messageInput.value = "";
+    messageStatus.textContent = "Message sent! 💚";
+
+    await loadConversation();
+  });
 const profilePictureInput = document.getElementById("profilePictureInput");
 const uploadProfilePicture = document.getElementById("uploadProfilePicture");
 const profilePreview = document.getElementById("profilePreview");
