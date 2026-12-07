@@ -326,6 +326,15 @@ viewConnections.addEventListener("click", () => {
   connectionsSection.style.display = "block";
   connectionsSection.scrollIntoView({ behavior: "smooth" });
 });
+const viewMessages = document.getElementById("viewMessages");
+
+viewMessages.addEventListener("click", () => {
+  const messagesSection =
+    document.getElementById("messagesSection");
+
+  messagesSection.style.display = "block";
+  messagesSection.scrollIntoView({ behavior: "smooth" });
+});
 const profilePictureInput = document.getElementById("profilePictureInput");
 const uploadProfilePicture = document.getElementById("uploadProfilePicture");
 const profilePreview = document.getElementById("profilePreview");
