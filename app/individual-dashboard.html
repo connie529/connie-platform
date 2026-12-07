@@ -333,13 +333,80 @@
   
   const viewConnections = document.getElementById("viewConnections");
 
-viewConnections.addEventListener("click", () => {
-  const connectionsSection =
-    document.getElementById("connectionsSection");
+viewMessages.addEventListener("click", () => {
+  const messagesSection =
+    document.getElementById("messagesSection");
 
-  connectionsSection.style.display = "block";
-  connectionsSection.scrollIntoView({ behavior: "smooth" });
+  messagesSection.style.display = "block";
+  messagesSection.scrollIntoView({ behavior: "smooth" });
+
+  loadMessageConnections();
 });
+
+let selectedReceiverId = null;
+
+async function loadMessageConnections() {
+  const conversationList =
+    document.getElementById("conversationList");
+
+  conversationList.textContent = "Loading connections...";
+
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    conversationList.textContent = "Please log in first.";
+    return;
+  }
+
+  const { data: accepted, error } = await supabase
+    .from("connections")
+    .select("requester_id, receiver_id")
+    .eq("status", "accepted")
+    .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
+
+  if (error) {
+    conversationList.textContent =
+      "Could not load connections: " + error.message;
+    return;
+  }
+
+  conversationList.replaceChildren();
+
+  if (!accepted || accepted.length === 0) {
+    conversationList.textContent = "No connections available yet.";
+    return;
+  }
+
+  for (const connection of accepted) {
+    const otherUserId =
+      connection.requester_id === user.id
+        ? connection.receiver_id
+        : connection.requester_id;
+
+    const { data: member } = await supabase
+      .from("member_directory")
+      .select("full_name, username")
+      .eq("id", otherUserId)
+      .single();
+
+    if (!member) continue;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent =
+      "💬 " + member.full_name + " (@" + member.username + ")";
+
+    button.addEventListener("click", () => {
+      selectedReceiverId = otherUserId;
+
+      document.getElementById("messageStatus").textContent =
+        "Conversation selected: " + member.full_name;
+    });
+
+    conversationList.appendChild(button);
+  }
+}
 const viewMessages = document.getElementById("viewMessages");
 
 viewMessages.addEventListener("click", () => {
