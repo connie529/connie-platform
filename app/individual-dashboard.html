@@ -432,9 +432,13 @@ conversationList.appendChild(button);
 
 async function loadConversation() {
   const chatMessages = document.getElementById("chatMessages");
-  const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user || !selectedReceiverId) return;
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user || !selectedReceiverId) {
+    return;
+  }
 
   chatMessages.textContent = "Loading messages...";
 
@@ -455,30 +459,23 @@ async function loadConversation() {
   chatMessages.replaceChildren();
 
   if (!messages || messages.length === 0) {
-    chatMessages.textContent = "No messages yet. Say hello! 👋";
+    chatMessages.textContent =
+      "No messages yet. Say hello! 👋";
     return;
   }
 
   messages.forEach(message => {
-  const item = document.createElement("p");
-
-  const sender =
-    message.sender_id === user.id ? "You" : "Member";
-
-  const messageTime = new Date(message.created_at)
-    .toLocaleString();
-
-  item.textContent =
-    sender + ": " + message.content +
-    " (" + messageTime + ")";
-
-  chatMessages.appendChild(item);
-});
     const item = document.createElement("p");
 
+    const sender =
+      message.sender_id === user.id ? "You" : "Member";
+
+    const messageTime =
+      new Date(message.created_at).toLocaleString();
+
     item.textContent =
-      (message.sender_id === user.id ? "You: " : "Member: ") +
-      message.content;
+      sender + ": " + message.content +
+      " (" + messageTime + ")";
 
     chatMessages.appendChild(item);
   });
