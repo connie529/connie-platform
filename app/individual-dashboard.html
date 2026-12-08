@@ -408,9 +408,6 @@ async function loadMessageConnections() {
     button.textContent =
       "💬 " + member.full_name + " (@" + member.username + ")";
 
-    button.addEventListener("click", async () => {
-      selectedReceiverId = otherUserId;
-
       button.addEventListener("click", async () => {
   selectedReceiverId = otherUserId;
 
@@ -428,7 +425,7 @@ async function loadMessageConnections() {
   }, 5000);
 });
 
-    conversationList.appendChild(button);
+conversationList.appendChild(button);
   }
 }
 
