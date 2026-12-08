@@ -1101,19 +1101,35 @@ if (requestsError) {
     declineButton.type = "button";
     declineButton.textContent = "❌ Decline";
 
-    acceptButton.addEventListener("click", async () => {
-      const { error } = await supabase
-        .from("connections")
-        .update({ status: "accepted" })
-        .eq("id", request.id);
+    
+acceptButton.addEventListener("click", async () => {
+  const { error } = await supabase
+    .from("connections")
+    .update({ status: "accepted" })
+    .eq("id", request.id);
 
-      if (error) {
-        alert("Could not accept request: " + error.message);
-        return;
-      }
+  if (error) {
+    alert("Could not accept request: " + error.message);
+    return;
+  }
 
-      card.textContent = "🎉 Connection accepted!";
+  const { error: notificationError } = await supabase
+    .from("notifications")
+    .insert({
+      user_id: request.requester_id,
+      actor_id: user.id,
+      type: "connection_accepted",
+      title: "Connection request accepted!",
+      body: "Your connection request has been accepted."
     });
+
+  if (notificationError) {
+    console.error("Notification error:", notificationError);
+  }
+
+  card.textContent = "🎉 Connection accepted!";
+});
+    
 
     declineButton.addEventListener("click", async () => {
       const { error } = await supabase
