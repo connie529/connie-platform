@@ -288,10 +288,15 @@
   </button>
 </div>
 
-      <div class="module">
-        <h3>🔔 Notifications</h3>
-        <p>Stay updated</p>
-      </div>
+      
+<div class="module">
+  <h3>🔔 Notifications</h3>
+  <p>Stay updated</p>
+  <button type="button" id="viewNotifications">
+    View Notifications
+  </button>
+</div>
+
 
       <div class="module">
         <h3>🌍 CONNIE Circles</h3>
@@ -299,6 +304,15 @@
       </div>
 
     </section>
+
+
+<section class="feed" id="notificationsSection" style="display:none;">
+  <h2>🔔 My Notifications</h2>
+
+  <p id="notificationStatus">Loading notifications...</p>
+
+  <div id="notificationsContainer"></div>
+</section>
 
 <section class="feed">
   <h2>🏠 CONNIE Home Feed</h2>
@@ -357,6 +371,20 @@ viewMessages.addEventListener("click", () => {
   loadMessageConnections();
 });
 
+const viewNotifications =
+  document.getElementById("viewNotifications");
+
+viewNotifications.addEventListener("click", () => {
+  const notificationsSection =
+    document.getElementById("notificationsSection");
+
+  notificationsSection.style.display = "block";
+  notificationsSection.scrollIntoView({ behavior: "smooth" });
+
+  loadNotifications();
+});
+
+
 async function loadMessageConnections() {
   const conversationList =
     document.getElementById("conversationList");
@@ -370,6 +398,93 @@ async function loadMessageConnections() {
     conversationList.textContent = "Please log in first.";
     return;
   }
+async function loadNotifications() {
+  const container =
+    document.getElementById("notificationsContainer");
+
+  const status =
+    document.getElementById("notificationStatus");
+
+  container.textContent = "Loading notifications...";
+
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    status.textContent = "Please log in first.";
+    return;
+  }
+
+  const { data: notifications, error } = await supabase
+    .from("notifications")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    status.textContent = "Could not load notifications: " + error.message;
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!notifications || notifications.length === 0) {
+    status.textContent = "No notifications yet.";
+    return;
+  }
+
+  status.textContent = notifications.length + " notification(s)";
+
+  notifications.forEach(notification => {
+    const card = document.createElement("div");
+    card.className = "post-card";
+
+    const title = document.createElement("h3");
+    title.textContent = notification.title;
+
+    const body = document.createElement("p");
+    body.textContent = notification.body || "";
+
+    const date = document.createElement("small");
+    date.textContent =
+      new Date(notification.created_at).toLocaleString();
+
+    
+const readStatus = document.createElement("p");
+readStatus.textContent =
+  notification.is_read ? "✓ Read" : "🔵 Unread";
+
+card.append(title, body, date, readStatus);
+
+if (!notification.is_read) {
+  const readButton = document.createElement("button");
+  readButton.textContent = "Mark as Read";
+
+  readButton.addEventListener("click", async () => {
+    readButton.disabled = true;
+
+    const { error: updateError } = await supabase
+      .from("notifications")
+      .update({ is_read: true })
+      .eq("id", notification.id);
+
+    if (updateError) {
+      readButton.disabled = false;
+      alert("Could not mark as read: " + updateError.message);
+      return;
+    }
+
+    loadNotifications();
+  });
+
+  card.appendChild(readButton);
+}
+
+container.appendChild(card);
+
+  });
+}
+
 
   const { data: accepted, error } = await supabase
     .from("connections")
