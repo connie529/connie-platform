@@ -640,7 +640,21 @@ requestButton.addEventListener("click", async () => {
     return;
   }
 
-  requestButton.textContent = "Request Sent ✓";
+  
+const { error: notificationError } = await supabase
+  .from("notifications")
+  .insert({
+    user_id: member.id,
+    actor_id: user.id,
+    type: "connection_request",
+    title: "New connection request",
+    body: "Someone sent you a connection request."
+  });
+
+if (notificationError) {
+  console.error("Notification error:", notificationError);
+}
+requestButton.textContent = "Request Sent ✓";
 });
 card.append(name, username, connieId, requestButton);
 memberResults.appendChild(card);
