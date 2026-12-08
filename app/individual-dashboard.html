@@ -390,6 +390,9 @@ async function loadNotifications() {
   const status =
     document.getElementById("notificationStatus");
 
+  status.textContent = "Checking your login...";
+
+try {
   container.textContent = "Loading notifications...";
 
   const { data: { user }, error: authError } =
@@ -468,6 +471,10 @@ if (!notification.is_read) {
 container.appendChild(card);
 
   });
+
+} catch (error) {
+  status.textContent = "Notification error: " + error.message;
+}
 }
 
 
