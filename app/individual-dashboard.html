@@ -344,7 +344,7 @@ viewConnections.addEventListener("click", () => {
 
 const viewMessages = document.getElementById("viewMessages");
 
-let selectedReceiverId = null;
+let conversationRefreshTimer = null;
 
 viewMessages.addEventListener("click", () => {
   const messagesSection =
