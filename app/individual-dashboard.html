@@ -1096,11 +1096,92 @@ async function loadComments() {
     return;
   }
 
-  for (const comment of comments || []) {
-    const commentCard = document.createElement("p");
-    commentCard.textContent = comment.content;
-    commentsContainer.appendChild(commentCard);
+   
+for (const comment of comments || []) {
+  const commentCard = document.createElement("div");
+  commentCard.className = "post-card";
+
+  const commentText = document.createElement("p");
+  commentText.textContent = comment.content;
+
+  const replyInput = document.createElement("textarea");
+  replyInput.placeholder = "Write a reply...";
+  replyInput.rows = 2;
+
+  const replyButton = document.createElement("button");
+  replyButton.type = "button";
+  replyButton.textContent = "↩️ Reply";
+
+  const repliesContainer = document.createElement("div");
+
+  async function loadReplies() {
+    repliesContainer.replaceChildren();
+
+    const { data: replies, error } = await supabase
+      .from("comment_replies")
+      .select("content, created_at")
+      .eq("comment_id", comment.id)
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      repliesContainer.textContent = "Could not load replies.";
+      return;
+    }
+
+    for (const reply of replies || []) {
+      const replyText = document.createElement("p");
+      replyText.textContent = "↳ " + reply.content;
+      repliesContainer.appendChild(replyText);
+    }
   }
+
+  replyButton.addEventListener("click", async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      alert("Please log in to reply.");
+      return;
+    }
+
+    const content = replyInput.value.trim();
+
+    if (!content) {
+      alert("Please write a reply first.");
+      return;
+    }
+
+    replyButton.disabled = true;
+
+    const { error } = await supabase
+      .from("comment_replies")
+      .insert({
+        comment_id: comment.id,
+        user_id: user.id,
+        content: content
+      });
+
+    replyButton.disabled = false;
+
+    if (error) {
+      alert("Could not add reply: " + error.message);
+      return;
+    }
+
+    replyInput.value = "";
+    await loadReplies();
+  });
+
+  commentCard.append(
+    commentText,
+    replyInput,
+    replyButton,
+    repliesContainer
+  );
+
+  commentsContainer.appendChild(commentCard);
+  loadReplies();
+}
+  
 }
 
 card.append(commentInput, commentButton, commentsContainer);
