@@ -1062,6 +1062,22 @@ commentButton.addEventListener("click", async () => {
     return;
   }
 
+  if (post.user_id !== user.id) {
+    const { error: notificationError } = await supabase
+      .from("notifications")
+      .insert({
+        user_id: post.user_id,
+        actor_id: user.id,
+        type: "post_comment",
+        title: "Someone commented on your post!",
+        body: content
+      });
+
+    if (notificationError) {
+      console.error("Comment notification error:", notificationError);
+    }
+  }
+  
   commentInput.value = "";
   loadComments();
 });
