@@ -460,6 +460,20 @@ async function loadConversation() {
   }
 
   messages.forEach(message => {
+  const item = document.createElement("p");
+
+  const sender =
+    message.sender_id === user.id ? "You" : "Member";
+
+  const messageTime = new Date(message.created_at)
+    .toLocaleString();
+
+  item.textContent =
+    sender + ": " + message.content +
+    " (" + messageTime + ")";
+
+  chatMessages.appendChild(item);
+});
     const item = document.createElement("p");
 
     item.textContent =
