@@ -331,7 +331,20 @@
 <script type="module">
   import { supabase } from "./supabase-config.js";
   
-  const viewConnections = document.getElementById("viewConnections");
+  
+const viewConnections = document.getElementById("viewConnections");
+
+viewConnections.addEventListener("click", () => {
+  const connectionsSection =
+    document.getElementById("connectionsSection");
+
+  connectionsSection.style.display = "block";
+  connectionsSection.scrollIntoView({ behavior: "smooth" });
+});
+
+const viewMessages = document.getElementById("viewMessages");
+
+let selectedReceiverId = null;
 
 viewMessages.addEventListener("click", () => {
   const messagesSection =
@@ -342,8 +355,6 @@ viewMessages.addEventListener("click", () => {
 
   loadMessageConnections();
 });
-
-let selectedReceiverId = null;
 
 async function loadMessageConnections() {
   const conversationList =
@@ -398,26 +409,18 @@ async function loadMessageConnections() {
       "💬 " + member.full_name + " (@" + member.username + ")";
 
     button.addEventListener("click", async () => {
-  selectedReceiverId = otherUserId;
+      selectedReceiverId = otherUserId;
 
-  document.getElementById("messageStatus").textContent =
-    "Conversation selected: " + member.full_name;
+      document.getElementById("messageStatus").textContent =
+        "Conversation selected: " + member.full_name;
 
-  await loadConversation();
-});
+      await loadConversation();
+    });
 
     conversationList.appendChild(button);
   }
 }
-const viewMessages = document.getElementById("viewMessages");
 
-viewMessages.addEventListener("click", () => {
-  const messagesSection =
-    document.getElementById("messagesSection");
-
-  messagesSection.style.display = "block";
-  messagesSection.scrollIntoView({ behavior: "smooth" });
-});
 async function loadConversation() {
   const chatMessages = document.getElementById("chatMessages");
   const { data: { user } } = await supabase.auth.getUser();
@@ -435,7 +438,8 @@ async function loadConversation() {
     .order("created_at", { ascending: true });
 
   if (error) {
-    chatMessages.textContent = "Could not load messages: " + error.message;
+    chatMessages.textContent =
+      "Could not load messages: " + error.message;
     return;
   }
 
@@ -495,7 +499,8 @@ document.getElementById("sendMessageButton")
     sendButton.disabled = false;
 
     if (error) {
-      messageStatus.textContent = "Message failed: " + error.message;
+      messageStatus.textContent =
+        "Message failed: " + error.message;
       return;
     }
 
@@ -504,6 +509,7 @@ document.getElementById("sendMessageButton")
 
     await loadConversation();
   });
+
 const profilePictureInput = document.getElementById("profilePictureInput");
 const uploadProfilePicture = document.getElementById("uploadProfilePicture");
 const profilePreview = document.getElementById("profilePreview");
