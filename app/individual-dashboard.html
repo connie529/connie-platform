@@ -411,11 +411,22 @@ async function loadMessageConnections() {
     button.addEventListener("click", async () => {
       selectedReceiverId = otherUserId;
 
-      document.getElementById("messageStatus").textContent =
-        "Conversation selected: " + member.full_name;
+      button.addEventListener("click", async () => {
+  selectedReceiverId = otherUserId;
 
-      await loadConversation();
-    });
+  document.getElementById("messageStatus").textContent =
+    "Conversation selected: " + member.full_name;
+
+  if (conversationRefreshTimer) {
+    clearInterval(conversationRefreshTimer);
+  }
+
+  await loadConversation();
+
+  conversationRefreshTimer = setInterval(() => {
+    loadConversation();
+  }, 5000);
+});
 
     conversationList.appendChild(button);
   }
