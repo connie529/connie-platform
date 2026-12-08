@@ -383,21 +383,6 @@ viewNotifications.addEventListener("click", () => {
 
   loadNotifications();
 });
-
-
-async function loadMessageConnections() {
-  const conversationList =
-    document.getElementById("conversationList");
-
-  conversationList.textContent = "Loading connections...";
-
-  const { data: { user }, error: authError } =
-    await supabase.auth.getUser();
-
-  if (authError || !user) {
-    conversationList.textContent = "Please log in first.";
-    return;
-  }
 async function loadNotifications() {
   const container =
     document.getElementById("notificationsContainer");
@@ -484,6 +469,21 @@ container.appendChild(card);
 
   });
 }
+
+
+async function loadMessageConnections() {
+  const conversationList =
+    document.getElementById("conversationList");
+
+  conversationList.textContent = "Loading connections...";
+
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    conversationList.textContent = "Please log in first.";
+    return;
+  }
 
 
   const { data: accepted, error } = await supabase
