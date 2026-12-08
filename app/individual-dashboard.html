@@ -1167,6 +1167,20 @@ for (const comment of comments || []) {
       return;
     }
 
+const { error: replyNotificationError } = await supabase
+  .from("notifications")
+  .insert({
+    user_id: comment.user_id,
+    actor_id: user.id,
+    type: "comment_reply",
+    title: "Someone replied to your comment!",
+    body: content
+  });
+
+if (replyNotificationError) {
+  console.error("Reply notification error:", replyNotificationError);
+}
+    
     replyInput.value = "";
     await loadReplies();
   });
