@@ -958,10 +958,24 @@ const likeCount = document.createElement("span");
 likeCount.textContent = ` ${count ?? 0} likes`;
 card.appendChild(likeCount);
 
+const interactionBar = document.createElement("div");
+interactionBar.style.display = "flex";
+interactionBar.style.alignItems = "center";
+interactionBar.style.gap = "20px";
+interactionBar.style.marginTop = "12px";
+
+const likeCount = document.createElement("span");
+likeCount.textContent = `${count ?? 0}`;
+
 const likeButton = document.createElement("button");
-likeButton.textContent = "❤️ Like";
+likeButton.textContent = "♡";
+likeButton.title = "Like this post";
 likeButton.type = "button";
-card.appendChild(likeButton);
+likeButton.style.fontSize = "22px";
+likeButton.style.border = "none";
+likeButton.style.background = "transparent";
+
+interactionBar.append(likeButton, likeCount);
 const { data: { user: currentUser } } =
   await supabase.auth.getUser();
 
