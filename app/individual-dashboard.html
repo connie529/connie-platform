@@ -1029,6 +1029,20 @@ commentButton.type = "button";
 commentButton.textContent = "💬 Comment";
 
 const commentsContainer = document.createElement("div");
+    const commentsToggleButton = document.createElement("button");
+commentsToggleButton.type = "button";
+commentsToggleButton.textContent = "💬 Comments";
+
+const commentsPanel = document.createElement("div");
+commentsPanel.hidden = true;
+
+commentsToggleButton.addEventListener("click", async () => {
+  commentsPanel.hidden = !commentsPanel.hidden;
+
+  if (!commentsPanel.hidden) {
+    await loadComments();
+  }
+});
 
 commentButton.addEventListener("click", async () => {
   const { data: { user } } = await supabase.auth.getUser();
@@ -1098,6 +1112,8 @@ async function loadComments() {
   if (error) {
     commentsContainer.textContent = "Could not load comments.";
     return;
+    commentsToggleButton.textContent =
+  `💬 Comments (${comments.length})`;
   }
 
    
@@ -1350,14 +1366,14 @@ if (replyNotificationError) {
   });
 
   commentCard.append(
-    commentText,
-    replyInput,
-    replyButton,
-    repliesContainer
-  );
+  commentText,
+  replyInput,
+  replyButton,
+  repliesContainer
+);
 
-  commentsContainer.appendChild(commentCard);
-  loadReplies();
+commentsContainer.appendChild(commentCard);
+await loadReplies();
 }
   
 }
