@@ -1346,33 +1346,7 @@ async function sendReply() {
     .insert({
       comment_id: comment.id,
       user_id: user.id,
-      content: content
-    });
-
-  replyInput.disabled = false;
-
-  if (error) {
-    alert("Could not add reply: " + error.message);
-    return;
-  }
-
-  const { error: replyNotificationError } = await supabase
-    .from("notifications")
-    .insert({
-      user_id: comment.user_id,
-      actor_id: user.id,
-      type: "comment_reply",
-      title: "Someone replied to your comment!",
-      body: content
-    });
-
-  if (replyNotificationError) {
-    console.error("Reply notification error:", replyNotificationError);
-  }
-
-  replyInput.value = "";
-  await loadReplies();
-}
+      content: conten
 
 replyInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
@@ -1380,32 +1354,6 @@ replyInput.addEventListener("keydown", (event) => {
     sendReply();
   }
 });
-  
-
-    replyButton.disabled = false;
-
-    if (error) {
-      alert("Could not add reply: " + error.message);
-      return;
-    }
-
-const { error: replyNotificationError } = await supabase
-  .from("notifications")
-  .insert({
-    user_id: comment.user_id,
-    actor_id: user.id,
-    type: "comment_reply",
-    title: "Someone replied to your comment!",
-    body: content
-  });
-
-if (replyNotificationError) {
-  console.error("Reply notification error:", replyNotificationError);
-}
-    
-    replyInput.value = "";
-    await loadReplies();
-  });
 
   commentCard.append(
   commentText,
