@@ -1350,6 +1350,18 @@ async function sendReply() {
 
   if (!content) return;
 
+  async function sendReply() {
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    alert("Please log in to reply.");
+    return;
+  }
+
+  const content = replyInput.value.trim();
+
+  if (!content) return;
+
   replyInput.disabled = true;
 
   const { error } = await supabase
@@ -1357,7 +1369,33 @@ async function sendReply() {
     .insert({
       comment_id: comment.id,
       user_id: user.id,
-      content: conten
+      content: content
+    });
+
+  replyInput.disabled = false;
+
+  if (error) {
+    alert("Could not add reply: " + error.message);
+    return;
+  }
+
+  const { error: replyNotificationError } = await supabase
+    .from("notifications")
+    .insert({
+      user_id: comment.user_id,
+      actor_id: user.id,
+      type: "comment_reply",
+      title: "Someone replied to your comment!",
+      body: content
+    });
+
+  if (replyNotificationError) {
+    console.error("Reply notification error:", replyNotificationError);
+  }
+
+  replyInput.value = "";
+  await loadReplies();
+  }
 
 replyInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
