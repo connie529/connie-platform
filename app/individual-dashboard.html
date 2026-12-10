@@ -1396,7 +1396,14 @@ commentsPanel.append(
   commentsContainer
 );
 
-card.append(commentsToggleButton, commentsPanel);
+commentsToggleButton.style.border = "none";
+commentsToggleButton.style.background = "transparent";
+commentsToggleButton.style.fontSize = "22px";
+commentsToggleButton.style.cursor = "pointer";
+
+interactionBar.appendChild(commentsToggleButton);
+
+card.append(interactionBar, commentsPanel);
 
 loadComments();
 
