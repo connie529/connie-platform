@@ -1035,6 +1035,13 @@ commentsToggleButton.textContent = "💬 Comments";
 
 const commentsPanel = document.createElement("div");
 commentsPanel.hidden = true;
+    commentsPanel.append(
+  commentInput,
+  commentButton,
+  commentsContainer
+);
+
+card.append(commentsToggleButton, commentsPanel);
 
 commentsToggleButton.addEventListener("click", async () => {
   commentsPanel.hidden = !commentsPanel.hidden;
