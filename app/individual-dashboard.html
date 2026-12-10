@@ -1453,9 +1453,10 @@ postsContainer.appendChild(card);
     } else {
       document.getElementById("welcomeMessage").textContent =
         "Welcome, " + profile.full_name + "!";
-            document.getElementById("connieId").textContent =
+                  document.getElementById("connieId").textContent =
         profile.connie_id;
     }
+  }
 const { data: avatarProfile, error: avatarError } = await supabase
   .from("profiles")
   .select("avatar_path")
@@ -1465,7 +1466,7 @@ if (avatarError) {
   uploadMessage.textContent =
     "Profile picture record error: " + avatarError.message;
 }
-
+  
 if (avatarProfile?.avatar_path) {
   const { data: signedImage, error: imageError } =
     await supabase.storage
