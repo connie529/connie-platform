@@ -1246,19 +1246,36 @@ if (currentUser && reply.user_id === currentUser.id) {
   editReplyButton.type = "button";
   editReplyButton.textContent = "✏️ Edit Reply";
 
-  editReplyButton.addEventListener("click", async () => {
-    const updatedContent = prompt("Edit your reply:", reply.content);
+  editReplyButton.addEventListener("click", () => {
+  const editor = document.createElement("div");
 
-    if (updatedContent === null) return;
+  const editInput = document.createElement("textarea");
+  editInput.value = reply.content;
+  editInput.placeholder = "Edit your reply...";
+  editInput.style.width = "100%";
+  editInput.style.marginTop = "10px";
 
-    if (!updatedContent.trim()) {
+  const saveButton = document.createElement("button");
+  saveButton.textContent = "💾 Save Changes";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.textContent = "Cancel";
+
+  cancelButton.addEventListener("click", () => {
+    editor.remove();
+  });
+
+  saveButton.addEventListener("click", async () => {
+    const updatedContent = editInput.value.trim();
+
+    if (!updatedContent) {
       alert("Reply cannot be empty.");
       return;
     }
 
     const { error } = await supabase
       .from("comment_replies")
-      .update({ content: updatedContent.trim() })
+      .update({ content: updatedContent })
       .eq("id", reply.id);
 
     if (error) {
@@ -1268,6 +1285,11 @@ if (currentUser && reply.user_id === currentUser.id) {
 
     await loadReplies();
   });
+
+  editor.append(editInput, saveButton, cancelButton);
+  replyCard.appendChild(editor);
+  editInput.focus();
+});
 
   replyCard.append(deleteReplyButton, editReplyButton);
 }
