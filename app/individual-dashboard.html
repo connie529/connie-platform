@@ -1447,9 +1447,10 @@ postsContainer.appendChild(card);
       .eq("id", user.id)
       .single();
     
-    console.log("PROFILE DATA:", profile);
-console.log("PROFILE ERROR:", profileError);
-console.log("USER ID:", user.id);
+    document.getElementById("connieId").textContent =
+  profileError
+    ? "PROFILE ERROR: " + profileError.message
+    : "PROFILE FOUND: " + profile.connie_id;
     
     if (profileError) {
       document.getElementById("connieId").textContent =
