@@ -1453,8 +1453,12 @@ postsContainer.appendChild(card);
     : "PROFILE FOUND: " + profile.connie_id;
     
     if (profileError) {
-      document.getElementById("connieId").textContent =
-        "Profile could not be loaded.";
+  document.getElementById("welcomeMessage").textContent =
+    "PROFILE ERROR";
+
+  document.getElementById("connieId").textContent =
+    profileError.message;
+  }
     } else {
       document.getElementById("welcomeMessage").textContent =
         "Welcome, " + profile.full_name + "!";
