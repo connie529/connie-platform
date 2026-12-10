@@ -1108,11 +1108,11 @@ async function loadComments() {
     .order("created_at", { ascending: true });
 
   if (error) {
-    commentsContainer.textContent = "Could not load comments.";
-    return;
-    commentsToggleButton.textContent =
-  `💬 ${comments.length}`;
-  }
+  commentsContainer.textContent = "Could not load comments.";
+  return;
+}
+
+commentsToggleButton.textContent = `💬 ${comments.length}`;
 
    
 for (const comment of comments || []) {
@@ -1376,11 +1376,17 @@ await loadReplies();
   
 }
 
-card.append(commentInput, commentButton, commentsContainer);
+commentsPanel.append(
+  commentInput,
+  commentButton,
+  commentsContainer
+);
+
+card.append(commentsToggleButton, commentsPanel);
+
 loadComments();
-  
-   
- postsContainer.appendChild(card);
+
+postsContainer.appendChild(card);
 }
 }
   const { data: { user }, error } = await supabase.auth.getUser();
