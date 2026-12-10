@@ -1210,13 +1210,14 @@ if (currentUser && comment.user_id === currentUser.id) {
   commentCard.append(deleteCommentButton, editCommentButton);
 }
   
-  const replyInput = document.createElement("textarea");
-  replyInput.placeholder = "Write a reply...";
-  replyInput.rows = 2;
-
-  const replyButton = document.createElement("button");
-  replyButton.type = "button";
-  replyButton.textContent = "↩️ Reply";
+  const replyInput = document.createElement("input");
+replyInput.type = "text";
+replyInput.placeholder = "Write a reply...";
+replyInput.style.width = "100%";
+replyInput.style.padding = "10px";
+replyInput.style.border = "none";
+replyInput.style.borderBottom = "1px solid #ccc";
+replyInput.style.outline = "none";
 
   const repliesContainer = document.createElement("div");
 
@@ -1325,30 +1326,61 @@ if (currentUser && reply.user_id === currentUser.id) {
     
   }
 
-  replyButton.addEventListener("click", async () => {
-    const { data: { user } } = await supabase.auth.getUser();
+  
+async function sendReply() {
+  const { data: { user } } = await supabase.auth.getUser();
 
-    if (!user) {
-      alert("Please log in to reply.");
-      return;
-    }
+  if (!user) {
+    alert("Please log in to reply.");
+    return;
+  }
 
-    const content = replyInput.value.trim();
+  const content = replyInput.value.trim();
 
-    if (!content) {
-      alert("Please write a reply first.");
-      return;
-    }
+  if (!content) return;
 
-    replyButton.disabled = true;
+  replyInput.disabled = true;
 
-    const { error } = await supabase
-      .from("comment_replies")
-      .insert({
-        comment_id: comment.id,
-        user_id: user.id,
-        content: content
-      });
+  const { error } = await supabase
+    .from("comment_replies")
+    .insert({
+      comment_id: comment.id,
+      user_id: user.id,
+      content: content
+    });
+
+  replyInput.disabled = false;
+
+  if (error) {
+    alert("Could not add reply: " + error.message);
+    return;
+  }
+
+  const { error: replyNotificationError } = await supabase
+    .from("notifications")
+    .insert({
+      user_id: comment.user_id,
+      actor_id: user.id,
+      type: "comment_reply",
+      title: "Someone replied to your comment!",
+      body: content
+    });
+
+  if (replyNotificationError) {
+    console.error("Reply notification error:", replyNotificationError);
+  }
+
+  replyInput.value = "";
+  await loadReplies();
+}
+
+replyInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendReply();
+  }
+});
+  
 
     replyButton.disabled = false;
 
@@ -1378,7 +1410,6 @@ if (replyNotificationError) {
   commentCard.append(
   commentText,
   replyInput,
-  replyButton,
   repliesContainer
 );
 
