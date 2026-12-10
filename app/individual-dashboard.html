@@ -379,6 +379,10 @@ const viewNotifications =
   document.getElementById("viewNotifications");
 
 viewNotifications.addEventListener("click", () => {
+    if (conversationRefreshTimer) {
+    clearInterval(conversationRefreshTimer);
+    conversationRefreshTimer = null;
+    }
   const notificationsSection =
     document.getElementById("notificationsSection");
 
