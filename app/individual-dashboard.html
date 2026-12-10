@@ -1446,7 +1446,11 @@ postsContainer.appendChild(card);
       .select("full_name, connie_id")
       .eq("id", user.id)
       .single();
-
+    
+    console.log("PROFILE DATA:", profile);
+console.log("PROFILE ERROR:", profileError);
+console.log("USER ID:", user.id);
+    
     if (profileError) {
       document.getElementById("connieId").textContent =
         "Profile could not be loaded.";
