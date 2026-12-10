@@ -988,7 +988,8 @@ if (currentUser) {
     .maybeSingle();
 
   if (existingLike) {
-    likeButton.textContent = "❤️ Liked";
+    likeButton.textContent = "♥";
+likeButton.style.color = "red";
     likeButton.disabled = true;
   }
 }
