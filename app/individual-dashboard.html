@@ -1031,24 +1031,15 @@ commentButton.textContent = "💬 Comment";
 const commentsContainer = document.createElement("div");
     const commentsToggleButton = document.createElement("button");
 commentsToggleButton.type = "button";
-commentsToggleButton.textContent = "💬 Comments";
+commentsToggleButton.textContent = "💬";
+commentsToggleButton.title = "Show or hide comments";
 
 const commentsPanel = document.createElement("div");
-commentsPanel.hidden = true;
-    commentsPanel.append(
-  commentInput,
-  commentButton,
-  commentsContainer
-);
+commentsPanel.style.display = "none";
 
-card.append(commentsToggleButton, commentsPanel);
-
-commentsToggleButton.addEventListener("click", async () => {
-  commentsPanel.hidden = !commentsPanel.hidden;
-
-  if (!commentsPanel.hidden) {
-    await loadComments();
-  }
+commentsToggleButton.addEventListener("click", () => {
+  commentsPanel.style.display =
+    commentsPanel.style.display === "none" ? "block" : "none";
 });
 
 commentButton.addEventListener("click", async () => {
@@ -1120,7 +1111,7 @@ async function loadComments() {
     commentsContainer.textContent = "Could not load comments.";
     return;
     commentsToggleButton.textContent =
-  `💬 Comments (${comments.length})`;
+  `💬 ${comments.length}`;
   }
 
    
