@@ -349,6 +349,10 @@
 const viewConnections = document.getElementById("viewConnections");
 
 viewConnections.addEventListener("click", () => {
+    if (conversationRefreshTimer) {
+    clearInterval(conversationRefreshTimer);
+    conversationRefreshTimer = null;
+    }
   const connectionsSection =
     document.getElementById("connectionsSection");
 
