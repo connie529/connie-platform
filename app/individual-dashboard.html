@@ -1422,9 +1422,19 @@ await loadReplies();
   
 }
 
+const commentInputRow = document.createElement("div");
+
+commentInputRow.style.display = "flex";
+commentInputRow.style.alignItems = "center";
+commentInputRow.style.gap = "8px";
+
+commentInput.style.flex = "1";
+commentInput.style.minWidth = "0";
+
+commentInputRow.append(commentInput, commentButton);
+
 commentsPanel.append(
-  commentInput,
-  commentButton,
+  commentInputRow,
   commentsContainer
 );
 
