@@ -1160,7 +1160,7 @@ commentsToggleButton.textContent = `🗨 ${comments.length}`;
 for (const comment of comments || []) {
   const commentCard = document.createElement("div");
   commentCard.className = "post-card";
-commentText.style.paddingRight = "35px";
+  commentCard.style.position = "relative";
 
   const commentText = document.createElement("p");
   commentText.textContent = comment.content;
