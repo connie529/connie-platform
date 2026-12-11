@@ -1160,11 +1160,11 @@ commentsToggleButton.textContent = `🗨 ${comments.length}`;
 for (const comment of comments || []) {
   const commentCard = document.createElement("div");
   commentCard.className = "post-card";
-  commentCard.style.position = "relative";
 commentText.style.paddingRight = "35px";
 
   const commentText = document.createElement("p");
   commentText.textContent = comment.content;
+  commentText.style.paddingRight = "35px";
   
   
 if (currentUser && comment.user_id === currentUser.id) {
