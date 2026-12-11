@@ -1250,6 +1250,25 @@ replyInput.style.borderBottom = "1px solid #ccc";
 replyInput.style.outline = "none";
 
   const repliesContainer = document.createElement("div");
+  repliesContainer.style.display = "none";
+
+const repliesToggleButton = document.createElement("button");
+repliesToggleButton.type = "button";
+repliesToggleButton.textContent = "✉️";
+repliesToggleButton.title = "Show or hide replies";
+repliesToggleButton.style.border = "none";
+repliesToggleButton.style.background = "transparent";
+repliesToggleButton.style.cursor = "pointer";
+repliesToggleButton.style.fontSize = "18px";
+
+repliesToggleButton.addEventListener("click", async () => {
+  if (repliesContainer.style.display === "none") {
+    repliesContainer.style.display = "block";
+    await loadReplies();
+  } else {
+    repliesContainer.style.display = "none";
+  }
+});
 
   async function loadReplies() {
     repliesContainer.replaceChildren();
