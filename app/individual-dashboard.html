@@ -943,7 +943,9 @@ async function loadPosts() {
 
   for (const post of posts) {
 const { data: author } = await supabase.from("public_profiles")
-  .select("full_name").eq("id", post.user_id).single();
+  .select("full_name, connie_id")
+  .eq("id", post.user_id)
+  .single();
 const { count } = await supabase
   .from("post_likes")
   .select("*", { count: "exact", head: true })
@@ -957,6 +959,14 @@ profilePicture.textContent = "👤";
 card.appendChild(profilePicture);
 authorName.textContent = author?.full_name || "CONNIE Member";
 card.appendChild(authorName);
+    const authorConnieId = document.createElement("small");
+authorConnieId.textContent = author?.connie_id || "";
+authorConnieId.style.display = "block";
+authorConnieId.style.color = "#16834a";
+authorConnieId.style.fontSize = "11px";
+authorConnieId.style.marginTop = "3px";
+
+card.appendChild(authorConnieId);
     const paragraph = document.createElement("p");
     paragraph.textContent = post.content;
 
