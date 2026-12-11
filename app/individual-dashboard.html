@@ -1073,7 +1073,7 @@ commentButton.style.padding = "8px";
 const commentsContainer = document.createElement("div");
     const commentsToggleButton = document.createElement("button");
 commentsToggleButton.type = "button";
-commentsToggleButton.textContent = "💬";
+commentsToggleButton.textContent = "🗨";
 commentsToggleButton.title = "Show or hide comments";
 
 const commentsPanel = document.createElement("div");
@@ -1154,7 +1154,7 @@ async function loadComments() {
   return;
 }
 
-commentsToggleButton.textContent = `💬 ${comments.length}`;
+commentsToggleButton.textContent = `🗨 ${comments.length}`;
 
    
 for (const comment of comments || []) {
@@ -1254,7 +1254,7 @@ replyInput.style.outline = "none";
 
 const repliesToggleButton = document.createElement("button");
 repliesToggleButton.type = "button";
-repliesToggleButton.textContent = "✉️";
+repliesToggleButton.textContent = "🗨";
 repliesToggleButton.title = "Show or hide replies";
 repliesToggleButton.style.border = "none";
 repliesToggleButton.style.background = "transparent";
