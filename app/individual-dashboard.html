@@ -1164,6 +1164,10 @@ for (const comment of comments || []) {
 
   const commentText = document.createElement("p");
   commentText.textContent = comment.content;
+  commentText.style.display = "block";
+commentText.style.color = "#222222";
+commentText.style.visibility = "visible";
+commentText.style.opacity = "1";
   commentText.style.paddingRight = "35px";
   
   
