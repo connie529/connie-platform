@@ -894,6 +894,44 @@ uploadProfilePicture.addEventListener("click", async () => {
   const postContent = document.getElementById("postContent");
   const postsContainer = document.getElementById("postsContainer");
   const postMessage = document.getElementById("postMessage");
+  
+  const composerPrompt = document.getElementById("composerPrompt");
+  const composerExpanded = document.getElementById("composerExpanded");
+  const postMedia = document.getElementById("postMedia");
+  const chooseMediaButton = document.getElementById("chooseMediaButton");
+  const mediaPreview = document.getElementById("mediaPreview");
+
+  composerPrompt.addEventListener("click", () => {
+    composerExpanded.style.display = "block";
+    composerPrompt.style.display = "none";
+    postContent.focus();
+  });
+
+  chooseMediaButton.addEventListener("click", () => {
+    postMedia.click();
+  });
+
+  postMedia.addEventListener("change", () => {
+    const file = postMedia.files[0];
+    mediaPreview.innerHTML = "";
+
+    if (!file) return;
+
+    const preview = document.createElement(
+      file.type.startsWith("image/") ? "img" : "video"
+    );
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.maxWidth = "100%";
+    preview.style.maxHeight = "300px";
+
+    if (file.type.startsWith("video/")) {
+      preview.controls = true;
+    }
+
+    mediaPreview.appendChild(preview);
+  });
+  
 
   const createPostButton =
   document.getElementById("createPostButton");
