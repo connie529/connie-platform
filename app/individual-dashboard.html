@@ -1228,7 +1228,7 @@ if (currentUser) {
     .maybeSingle();
 
   if (existingLike) {
-    likeButton.textContent = "♥";
+    likeButton.textContent = "🤍";
 likeButton.style.color = "red";
     likeButton.disabled = true;
   }
@@ -1254,7 +1254,7 @@ likeButton.addEventListener("click", async () => {
     return;
   }
 
-  likeButton.textContent = "❤️";
+  likeButton.textContent = "♥️";
   likeCount.textContent = ` ${(count ?? 0) + 1} likes`;
   likeButton.disabled = true;
 
@@ -1512,7 +1512,7 @@ if (currentUser && comment.user_id === currentUser.id) {
 
   const editCommentButton = document.createElement("button");
   editCommentButton.type = "button";
-  editCommentButton.textContent = "✎Edit";
+  editCommentButton.textContent = "🖋️Edit";
 
   editCommentButton.addEventListener("click", () => {
   const editor = document.createElement("div");
@@ -1694,7 +1694,7 @@ if (currentUser && reply.user_id === currentUser.id) {
 
   const editReplyButton = document.createElement("button");
   editReplyButton.type = "button";
-  editReplyButton.textContent = "✎Edit";
+  editReplyButton.textContent = "🖋️Edit";
 
   editReplyButton.addEventListener("click", () => {
   const editor = document.createElement("div");
