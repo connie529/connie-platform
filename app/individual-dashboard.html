@@ -1121,8 +1121,6 @@ likeButton.style.border = "none";
 likeButton.style.background = "transparent";
 
 interactionBar.append(likeButton, likeCount);
-const { data: { user: currentUser } } =
-  await supabase.auth.getUser();
 
 if (currentUser) {
   const { data: existingLike } = await supabase
