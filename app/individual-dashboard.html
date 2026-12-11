@@ -1044,8 +1044,20 @@ likeButton.addEventListener("click", async () => {
 });
   
 const commentInput = document.createElement("textarea");
+
 commentInput.placeholder = "Write a comment...";
-commentInput.rows = 2;
+commentInput.rows = 1;
+commentInput.style.width = "100%";
+commentInput.style.padding = "10px 4px";
+commentInput.style.border = "none";
+commentInput.style.borderBottom = "1px solid #e2e8e5";
+commentInput.style.borderRadius = "0";
+commentInput.style.outline = "none";
+commentInput.style.background = "transparent";
+commentInput.style.fontSize = "14px";
+commentInput.style.fontFamily = "inherit";
+commentInput.style.resize = "none";
+commentInput.style.boxSizing = "border-box";
 
 const commentButton = document.createElement("button");
 commentButton.type = "button";
