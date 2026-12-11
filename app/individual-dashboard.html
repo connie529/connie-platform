@@ -253,7 +253,7 @@
 </div>
 </section>
 <section class="feed" id="messagesSection" style="display:none;">
-  <h2>💬 √CONNIE Messages</h2>
+  <h2>🗨 √CONNIE Messages</h2>
 
   <div id="conversationList">
     Your conversations will appear here.
@@ -281,7 +281,7 @@
 </section>
 
       <div class="module">
-  <h3>💬 Messages</h3>
+  <h3>🗨 Messages</h3>
   <p>Communicate privately</p>
   <button type="button" id="viewMessages">
     Open Messages
@@ -558,7 +558,7 @@ async function loadMessageConnections() {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent =
-      "💬 " + member.full_name + " (@" + member.username + ")";
+      "🗨 " + member.full_name + " (@" + member.username + ")";
 
       button.addEventListener("click", async () => {
   selectedReceiverId = otherUserId;
@@ -1105,7 +1105,7 @@ if (currentUser && post.user_id === currentUser.id) {
 
   const editPostButton = document.createElement("button");
   editPostButton.type = "button";
-  editPostButton.textContent = "✏️ Edit Post";
+  editPostButton.textContent = " ✎Edit";
 
   editPostButton.style.display = "block";
   editPostButton.style.width = "100%";
@@ -1125,7 +1125,7 @@ if (currentUser && post.user_id === currentUser.id) {
     editInput.style.marginTop = "10px";
 
     const saveButton = document.createElement("button");
-    saveButton.textContent = "💾 Save Changes";
+    saveButton.textContent = "Save";
 
     const cancelButton = document.createElement("button");
     cancelButton.textContent = "Cancel";
@@ -1162,7 +1162,7 @@ if (currentUser && post.user_id === currentUser.id) {
 
   const deletePostButton = document.createElement("button");
   deletePostButton.type = "button";
-  deletePostButton.textContent = "🗑️ Delete Post";
+  deletePostButton.textContent = "🚮 Delete Post";
 
   deletePostButton.style.display = "block";
   deletePostButton.style.width = "100%";
@@ -1254,7 +1254,7 @@ likeButton.addEventListener("click", async () => {
     return;
   }
 
-  likeButton.textContent = "❤️ Liked";
+  likeButton.textContent = "❤️";
   likeCount.textContent = ` ${(count ?? 0) + 1} likes`;
   likeButton.disabled = true;
 
@@ -1411,7 +1411,7 @@ commentAuthorId.style.margin = "0 0 5px 0";
   const commentText = document.createElement("p");
   const commentLikeButton = document.createElement("button");
 commentLikeButton.type = "button";
-commentLikeButton.textContent = "👍 Like";
+commentLikeButton.textContent = "♥️";
 commentLikeButton.style.border = "none";
 commentLikeButton.style.background = "transparent";
 commentLikeButton.style.color = "#16834a";
@@ -1474,7 +1474,7 @@ async function loadCommentLikes() {
   const { data: { user } } = await supabase.auth.getUser();
   const liked = likes.some(like => like.user_id === user?.id);
 
-  commentLikeButton.textContent = liked ? "👍 Liked" : "👍 Like";
+  commentLikeButton.textContent = liked ? "♥️" : "🤍";
   commentLikeCount.textContent = likes.length;
 }
 
@@ -1490,7 +1490,7 @@ commentText.style.opacity = "1";
 if (currentUser && comment.user_id === currentUser.id) {
   const deleteCommentButton = document.createElement("button");
   deleteCommentButton.type = "button";
-  deleteCommentButton.textContent = "🗑️ Delete Comment";
+  deleteCommentButton.textContent = "🚮Delete";
 
   deleteCommentButton.addEventListener("click", async () => {
     if (!confirm("Are you sure you want to delete this comment?")) {
@@ -1512,7 +1512,7 @@ if (currentUser && comment.user_id === currentUser.id) {
 
   const editCommentButton = document.createElement("button");
   editCommentButton.type = "button";
-  editCommentButton.textContent = "✏️ Edit Comment";
+  editCommentButton.textContent = "✎Edit";
 
   editCommentButton.addEventListener("click", () => {
   const editor = document.createElement("div");
@@ -1524,7 +1524,7 @@ if (currentUser && comment.user_id === currentUser.id) {
   editInput.style.marginTop = "10px";
 
   const saveButton = document.createElement("button");
-  saveButton.textContent = "💾 Save Changes";
+  saveButton.textContent = "Save";
 
   const cancelButton = document.createElement("button");
   cancelButton.textContent = "Cancel";
@@ -1660,7 +1660,7 @@ replyAuthorId.style.margin = "0 0 5px 0";
   replyCard.style.position = "relative";
 
   const replyText = document.createElement("p");
-  replyText.textContent = "↳ " + reply.content;
+  replyText.textContent = "🔄 " + reply.content;
 
   replyCard.append(
   replyAuthorId,
@@ -1672,7 +1672,7 @@ replyAuthorId.style.margin = "0 0 5px 0";
 if (currentUser && reply.user_id === currentUser.id) {
   const deleteReplyButton = document.createElement("button");
   deleteReplyButton.type = "button";
-  deleteReplyButton.textContent = "🗑️ Delete Reply";
+  deleteReplyButton.textContent = "🚮Delete";
 
   deleteReplyButton.addEventListener("click", async () => {
     if (!confirm("Are you sure you want to delete this reply?")) {
@@ -1694,7 +1694,7 @@ if (currentUser && reply.user_id === currentUser.id) {
 
   const editReplyButton = document.createElement("button");
   editReplyButton.type = "button";
-  editReplyButton.textContent = "✏️ Edit Reply";
+  editReplyButton.textContent = "✎Edit";
 
   editReplyButton.addEventListener("click", () => {
   const editor = document.createElement("div");
@@ -1706,7 +1706,7 @@ if (currentUser && reply.user_id === currentUser.id) {
   editInput.style.marginTop = "10px";
 
   const saveButton = document.createElement("button");
-  saveButton.textContent = "💾 Save Changes";
+  saveButton.textContent = "Save";
 
   const cancelButton = document.createElement("button");
   cancelButton.textContent = "Cancel";
