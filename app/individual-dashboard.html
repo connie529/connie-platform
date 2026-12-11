@@ -1159,6 +1159,20 @@ commentsToggleButton.textContent = `🗨 ${comments.length}`;
    
 for (const comment of comments || []) {
   const commentCard = document.createElement("div");
+  const { data: commentAuthor } = await supabase
+  .from("member_directory")
+  .select("connie_id")
+  .eq("id", comment.user_id)
+  .single();
+
+const commentAuthorId = document.createElement("p");
+commentAuthorId.textContent =
+  commentAuthor?.connie_id || "CONNIE Member";
+
+commentAuthorId.style.fontSize = "11px";
+commentAuthorId.style.fontWeight = "bold";
+commentAuthorId.style.color = "#16834a";
+commentAuthorId.style.margin = "0 0 5px 0";
   commentCard.className = "post-card";
   commentCard.style.position = "relative";
 
@@ -1591,6 +1605,7 @@ commentActionsRow.append(
 );
 
 commentCard.append(
+  commentAuthorId,
   commentText,
   commentActionsRow,
   replyInput,
