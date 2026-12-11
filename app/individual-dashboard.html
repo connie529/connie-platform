@@ -1160,6 +1160,8 @@ commentsToggleButton.textContent = `🗨 ${comments.length}`;
 for (const comment of comments || []) {
   const commentCard = document.createElement("div");
   commentCard.className = "post-card";
+  commentCard.style.position = "relative";
+commentText.style.paddingRight = "35px";
 
   const commentText = document.createElement("p");
   commentText.textContent = comment.content;
@@ -1238,7 +1240,9 @@ if (currentUser && comment.user_id === currentUser.id) {
 });
 
   const commentMenu = document.createElement("div");
-commentMenu.style.position = "relative";
+commentMenu.style.position = "absolute";
+commentMenu.style.top = "8px";
+commentMenu.style.right = "8px";
 commentMenu.style.display = "inline-block";
 
 const commentMenuButton = document.createElement("button");
