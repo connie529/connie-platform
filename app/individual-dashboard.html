@@ -1061,7 +1061,14 @@ commentInput.style.boxSizing = "border-box";
 
 const commentButton = document.createElement("button");
 commentButton.type = "button";
-commentButton.textContent = "💬 Comment";
+commentButton.textContent = "➤";
+commentButton.title = "Post comment";
+commentButton.style.border = "none";
+commentButton.style.background = "transparent";
+commentButton.style.color = "#16834a";
+commentButton.style.fontSize = "22px";
+commentButton.style.cursor = "pointer";
+commentButton.style.padding = "8px";
 
 const commentsContainer = document.createElement("div");
     const commentsToggleButton = document.createElement("button");
