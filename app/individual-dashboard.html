@@ -1411,12 +1411,29 @@ repliesToggleButton.addEventListener("click", async () => {
     
 for (const reply of replies || []) {
   const replyCard = document.createElement("div");
+  const { data: replyAuthor } = await supabase
+  .from("member_directory")
+  .select("connie_id")
+  .eq("id", reply.user_id)
+  .single();
+
+const replyAuthorId = document.createElement("p");
+replyAuthorId.textContent =
+  replyAuthor?.connie_id || "CONNIE Member";
+
+replyAuthorId.style.fontSize = "11px";
+replyAuthorId.style.fontWeight = "bold";
+replyAuthorId.style.color = "#16834a";
+replyAuthorId.style.margin = "0 0 5px 0";
   replyCard.style.position = "relative";
 
   const replyText = document.createElement("p");
   replyText.textContent = "↳ " + reply.content;
 
-  replyCard.appendChild(replyText);
+  replyCard.append(
+  replyAuthorId,
+  replyText
+);
 
   const { data: { user: currentUser } } =
     await supabase.auth.getUser();
