@@ -1327,6 +1327,7 @@ repliesToggleButton.addEventListener("click", async () => {
     
 for (const reply of replies || []) {
   const replyCard = document.createElement("div");
+  replyCard.style.position = "relative";
 
   const replyText = document.createElement("p");
   replyText.textContent = "↳ " + reply.content;
@@ -1407,7 +1408,40 @@ if (currentUser && reply.user_id === currentUser.id) {
   editInput.focus();
 });
 
-  replyCard.append(deleteReplyButton, editReplyButton);
+  const replyMenu = document.createElement("div");
+replyMenu.style.position = "absolute";
+replyMenu.style.top = "0";
+replyMenu.style.right = "0";
+replyMenu.style.display = "inline-block";
+
+const replyMenuButton = document.createElement("button");
+replyMenuButton.type = "button";
+replyMenuButton.textContent = "⋮";
+replyMenuButton.title = "Reply options";
+replyMenuButton.style.border = "none";
+replyMenuButton.style.background = "transparent";
+replyMenuButton.style.fontSize = "20px";
+replyMenuButton.style.cursor = "pointer";
+
+const replyMenuOptions = document.createElement("div");
+replyMenuOptions.style.display = "none";
+replyMenuOptions.style.position = "absolute";
+replyMenuOptions.style.right = "0";
+replyMenuOptions.style.top = "100%";
+replyMenuOptions.style.background = "white";
+replyMenuOptions.style.padding = "8px";
+replyMenuOptions.style.border = "1px solid #ddd";
+replyMenuOptions.style.borderRadius = "8px";
+replyMenuOptions.style.zIndex = "10";
+
+replyMenuButton.addEventListener("click", () => {
+  replyMenuOptions.style.display =
+    replyMenuOptions.style.display === "none" ? "block" : "none";
+});
+
+replyMenuOptions.append(deleteReplyButton, editReplyButton);
+replyMenu.append(replyMenuButton, replyMenuOptions);
+replyCard.appendChild(replyMenu);
 }
 
   repliesContainer.appendChild(replyCard);
