@@ -1579,10 +1579,20 @@ commentLikeRow.style.alignItems = "center";
 commentLikeRow.style.gap = "5px";
 commentLikeRow.append(commentLikeButton, commentLikeCount);
 
+const commentActionsRow = document.createElement("div");
+commentActionsRow.style.display = "flex";
+commentActionsRow.style.alignItems = "center";
+commentActionsRow.style.gap = "12px";
+
+commentActionsRow.append(
+  commentLikeButton,
+  commentLikeCount,
+  repliesToggleButton
+);
+
 commentCard.append(
   commentText,
-  commentLikeRow,
-  repliesToggleButton,
+  commentActionsRow,
   replyInput,
   repliesContainer
 );
