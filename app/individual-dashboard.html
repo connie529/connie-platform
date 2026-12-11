@@ -1237,7 +1237,39 @@ if (currentUser && comment.user_id === currentUser.id) {
   editInput.focus();
 });
 
-  commentCard.append(deleteCommentButton, editCommentButton);
+  const commentMenu = document.createElement("div");
+commentMenu.style.position = "relative";
+commentMenu.style.display = "inline-block";
+
+const commentMenuButton = document.createElement("button");
+commentMenuButton.type = "button";
+commentMenuButton.textContent = "⋮";
+commentMenuButton.title = "Comment options";
+commentMenuButton.style.border = "none";
+commentMenuButton.style.background = "transparent";
+commentMenuButton.style.fontSize = "22px";
+commentMenuButton.style.cursor = "pointer";
+
+const commentMenuOptions = document.createElement("div");
+commentMenuOptions.style.display = "none";
+commentMenuOptions.style.position = "absolute";
+commentMenuOptions.style.right = "0";
+commentMenuOptions.style.top = "100%";
+commentMenuOptions.style.background = "white";
+commentMenuOptions.style.padding = "8px";
+commentMenuOptions.style.border = "1px solid #ddd";
+commentMenuOptions.style.borderRadius = "8px";
+commentMenuOptions.style.zIndex = "10";
+
+commentMenuButton.addEventListener("click", () => {
+  commentMenuOptions.style.display =
+    commentMenuOptions.style.display === "none" ? "block" : "none";
+});
+
+commentMenuOptions.append(deleteCommentButton, editCommentButton);
+commentMenu.append(commentMenuButton, commentMenuOptions);
+
+commentCard.appendChild(commentMenu);
 }
   
   const replyInput = document.createElement("input");
