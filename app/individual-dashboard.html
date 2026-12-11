@@ -317,10 +317,31 @@
 <section class="feed">
   <h2>🏠 CONNIE Home Feed</h2>
 
-  <div class="post-composer">
-    <h3>Share something with your community</h3>
-    <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+  
+<div class="post-composer" style="background:transparent; border:none; padding:12px 0;">
+  <h3>Share something with your community</h3>
+
+  <button type="button" id="composerPrompt" style="display:block; width:100%; text-align:left; padding:18px 0; border:0; background:transparent; font-size:17px; color:#777;">
+    What's on your mind?
+  </button>
+
+  <div id="composerExpanded" style="display:none;">
+    <textarea id="postContent" placeholder="What's on your mind?" style="width:100%; min-height:100px; border:0; outline:none;"></textarea>
+
+    <input type="file" id="postMedia" accept="image/*,video/*" hidden>
+
+    <button type="button" id="chooseMediaButton" style="background:#159447; color:white; border:0; border-radius:50%; width:42px; height:42px; font-size:26px;">
+      +
+    </button>
+
+    <div id="mediaPreview"></div>
+
     <p>
+      <button type="button" id="createPostButton">Create Post</button>
+    </p>
+  </div>
+</div>
+  
       <button type="button" id="createPostButton">Create Post</button>
     </p>
   </div>
