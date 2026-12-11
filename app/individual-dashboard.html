@@ -937,12 +937,17 @@ uploadProfilePicture.addEventListener("click", async () => {
   document.getElementById("createPostButton");
   
   createPostButton.addEventListener("click", async () => {
-  const content = postContent.value.trim();
+  const content = messageInput.value.trim();
 
-  if (!content) {
-    postMessage.textContent = "Please write something first.";
-    return;
-  }
+    if (!selectedReceiverId) {
+      messageStatus.textContent = "Please select a connection first.";
+      return;
+    }
+
+    if (!content) {
+      messageStatus.textContent = "Please write a message first.";
+      return;
+    }
 
   createPostButton.disabled = true;
   postMessage.textContent = "Publishing your post...";
