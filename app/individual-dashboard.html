@@ -1210,7 +1210,7 @@ const likeCount = document.createElement("span");
 likeCount.textContent = `${count ?? 0}`;
 
 const likeButton = document.createElement("button");
-likeButton.textContent = "♡";
+likeButton.textContent = "🤍";
 likeButton.title = "Like this post";
 likeButton.type = "button";
 likeButton.style.fontSize = "22px";
@@ -1228,7 +1228,7 @@ if (currentUser) {
     .maybeSingle();
 
   if (existingLike) {
-    likeButton.textContent = "🤍";
+    likeButton.textContent = "♥️";
 likeButton.style.color = "red";
     likeButton.disabled = true;
   }
