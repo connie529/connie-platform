@@ -952,6 +952,13 @@ const { count } = await supabase
   .eq("post_id", post.id);
     const card = document.createElement("div");
     card.className = "post-card";
+    card.style.position = "relative";
+
+const postMenu = document.createElement("div");
+postMenu.style.position = "absolute";
+postMenu.style.top = "8px";
+postMenu.style.right = "8px";
+postMenu.style.display = "inline-block";
 const authorName = document.createElement("strong");
 const profilePicture = document.createElement("div");
 profilePicture.className = "profile-picture";
@@ -959,6 +966,30 @@ profilePicture.textContent = "👤";
 card.appendChild(profilePicture);
 authorName.textContent = author?.full_name || "CONNIE Member";
 card.appendChild(authorName);
+    const postMenuButton = document.createElement("button");
+postMenuButton.type = "button";
+postMenuButton.textContent = "⋮";
+postMenuButton.title = "Post options";
+postMenuButton.style.border = "none";
+postMenuButton.style.background = "transparent";
+postMenuButton.style.fontSize = "22px";
+postMenuButton.style.cursor = "pointer";
+
+const postMenuOptions = document.createElement("div");
+postMenuOptions.style.display = "none";
+postMenuOptions.style.position = "absolute";
+postMenuOptions.style.right = "0";
+postMenuOptions.style.top = "100%";
+postMenuOptions.style.background = "white";
+postMenuOptions.style.padding = "8px";
+postMenuOptions.style.border = "1px solid #ddd";
+postMenuOptions.style.borderRadius = "8px";
+postMenuOptions.style.zIndex = "10";
+
+postMenuButton.addEventListener("click", () => {
+  postMenuOptions.style.display =
+    postMenuOptions.style.display === "none" ? "block" : "none";
+});
     const authorConnieId = document.createElement("small");
 authorConnieId.textContent = author?.connie_id || "";
 authorConnieId.style.display = "block";
