@@ -1006,9 +1006,17 @@ uploadProfilePicture.addEventListener("click", async () => {
   return;
 }
 
+    
     postContent.value = "";
+    postMedia.value = "";
+    mediaPreview.replaceChildren();
+
+    composerExpanded.style.display = "none";
+    composerPrompt.style.display = "block";
+
     postMessage.textContent = "Your post was published successfully!";
-await loadPosts();
+    await loadPosts();
+  
 
 
   } catch (error) {
