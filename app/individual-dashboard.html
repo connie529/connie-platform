@@ -1027,7 +1027,6 @@ async function loadPosts() {
 const { data: myShares, error: sharesError } = await supabase
   .from("post_shares")
   .select("post_id, user_id, created_at")
-  .eq("user_id", feedUser.id)
   .order("created_at", { ascending: false });
 
 if (sharesError) {
