@@ -1021,7 +1021,45 @@ async function loadPosts() {
   postsContainer.textContent = "Could not load posts: " + error.message;
   return;
 }
+  const { data: { user: feedUser } } =
+  await supabase.auth.getUser();
 
+const { data: myShares, error: sharesError } = await supabase
+  .from("post_shares")
+  .select("post_id, user_id, created_at")
+  .eq("user_id", feedUser.id)
+  .order("created_at", { ascending: false });
+
+if (sharesError) {
+  postsContainer.textContent =
+    "Could not load shared posts: " + sharesError.message;
+  return;
+}
+
+const sharedPostIds = new Set(
+  (myShares || []).map(share => share.post_id)
+);
+const feedPosts = [...posts];
+
+for (const share of (myShares || [])) {
+  const originalPost = posts.find(
+    post => post.id === share.post_id
+  );
+
+  if (originalPost) {
+    feedPosts.push({
+      ...originalPost,
+      is_reshare: true,
+      reshared_by: share.user_id,
+      reshared_at: share.created_at
+    });
+  }
+}
+
+feedPosts.sort((a, b) =>
+  new Date(b.reshared_at || b.created_at) -
+  new Date(a.reshared_at || a.created_at)
+);
   postsContainer.replaceChildren();
 
   if (posts.length === 0) {
@@ -1029,7 +1067,7 @@ async function loadPosts() {
     return;
   }
 
-  for (const post of posts) {
+  for (const post of feedPosts) {
 const { data: author } = await supabase.from("public_profiles")
   .select("full_name, connie_id")
   .eq("id", post.user_id)
@@ -1127,7 +1165,7 @@ if (currentUser && post.user_id === currentUser.id) {
 
   const editPostButton = document.createElement("button");
   editPostButton.type = "button";
-  editPostButton.textContent = " ✎Edit";
+  editPostButton.textContent = " 🖋️Edit";
 
   editPostButton.style.display = "block";
   editPostButton.style.width = "100%";
