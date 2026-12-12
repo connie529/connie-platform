@@ -922,18 +922,16 @@ uploadProfilePicture.addEventListener("click", async () => {
   document.getElementById("createPostButton");
   
   createPostButton.addEventListener("click", async () => {
-  const content = messageInput.value.trim();
+  
+  const content = postContent.value.trim();
+  const file = postMedia.files[0];
 
-    if (!selectedReceiverId) {
-      messageStatus.textContent = "Please select a connection first.";
-      return;
-    }
-
-    if (!content) {
-      messageStatus.textContent = "Please write a message first.";
-      return;
-    }
-
+  if (!content && !file) {
+    postMessage.textContent =
+      "Please write something or choose a photo/video.";
+    return;
+  }
+    
   createPostButton.disabled = true;
   postMessage.textContent = "Publishing your post...";
 
