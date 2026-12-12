@@ -1337,6 +1337,31 @@ if (shareUser) {
     shareButton.style.color = "#16834a";
     shareCountLabel.textContent =
   `${(shareCount ?? 0) + 1}`;
+    // Get the name of the person resharing
+const { data: sharerProfile } = await supabase
+  .from("public_profiles")
+  .select("full_name")
+  .eq("id", user.id)
+  .single();
+
+const sharerName = sharerProfile?.full_name || "A CONNIE member";
+
+// Notify the original author
+if (post.user_id !== user.id) {
+  const { error: notificationError } = await supabase
+    .from("notifications")
+    .insert({
+      user_id: post.user_id,
+      actor_id: user.id,
+      type: "post_share",
+      title: `${sharerName} reshared your post!`,
+      body: `${sharerName} reshared your post.`
+    });
+
+  if (notificationError) {
+    console.error("Reshare notification error:", notificationError);
+  }
+}
 shareButton.title = "Shared";
     shareButton.disabled = true;
   }
