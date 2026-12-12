@@ -1098,6 +1098,38 @@ card.appendChild(authorConnieId);
     const paragraph = document.createElement("p");
     paragraph.textContent = post.content;
     paragraph.style.paddingRight = "35px";
+    
+    if (post.content) {
+      card.appendChild(paragraph);
+    }
+
+    if (post.media_url) {
+      if (post.media_type === "image") {
+        const image = document.createElement("img");
+        image.src = post.media_url;
+        image.alt = "Post photo";
+        image.style.width = "100%";
+        image.style.maxHeight = "450px";
+        image.style.objectFit = "contain";
+        image.style.borderRadius = "10px";
+        image.style.marginTop = "10px";
+        card.appendChild(image);
+      }
+
+      if (post.media_type === "video") {
+        const video = document.createElement("video");
+        video.src = post.media_url;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.style.width = "100%";
+        video.style.maxHeight = "450px";
+        video.style.borderRadius = "10px";
+        video.style.marginTop = "10px";
+        card.appendChild(video);
+      }
+    }
+    
     const { data: { user: currentUser } } =
   await supabase.auth.getUser();
 
