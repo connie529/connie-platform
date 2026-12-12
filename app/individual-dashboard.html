@@ -633,16 +633,6 @@ document.getElementById("sendMessageButton")
     const messageInput = document.getElementById("messageInput");
     const messageStatus = document.getElementById("messageStatus");
     
-  const content = postContent.value.trim();
-  const file = postMedia.files[0];
-
-  if (!content && !file) {
-    postMessage.textContent =
-      "Please write something or choose a photo/video.";
-    return;
-  }
-    
-
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
