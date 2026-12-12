@@ -1278,6 +1278,14 @@ interactionBar.style.marginTop = "12px";
 
 const likeCount = document.createElement("span");
 likeCount.textContent = `${count ?? 0}`;
+    const { count: shareCount } = await supabase
+  .from("post_shares")
+  .select("*", { count: "exact", head: true })
+  .eq("post_id", post.id);
+
+const shareCountLabel = document.createElement("span");
+shareCountLabel.textContent = `${shareCount ?? 0}`;
+shareCountLabel.style.fontSize = "14px";
 
 const likeButton = document.createElement("button");
 likeButton.textContent = "🤍";
@@ -1307,7 +1315,12 @@ shareButton.style.border = "none";
 shareButton.style.background = "transparent";
 shareButton.style.fontSize = "14px";
 
-interactionBar.append(likeButton, likeCount, shareButton);
+interactionBar.append(
+  likeButton,
+  likeCount,
+  shareButton,
+  shareCountLabel
+);
     
 const { data: { user: shareUser } } =
   await supabase.auth.getUser();
@@ -1322,6 +1335,8 @@ if (shareUser) {
 
   if (existingShare) {
     shareButton.style.color = "#16834a";
+    shareCountLabel.textContent =
+  `${(shareCount ?? 0) + 1}`;
 shareButton.title = "Shared";
     shareButton.disabled = true;
   }
