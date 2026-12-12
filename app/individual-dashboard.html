@@ -1239,7 +1239,17 @@ likeButton.style.fontSize = "22px";
 likeButton.style.border = "none";
 likeButton.style.background = "transparent";
 
-interactionBar.append(likeButton, likeCount);
+const shareButton = document.createElement("button");
+shareButton.type = "button";
+shareButton.textContent = "↗ Share";
+shareButton.title = "Share this post";
+shareButton.style.border = "none";
+shareButton.style.background = "transparent";
+shareButton.style.color = "#16834a";
+shareButton.style.cursor = "pointer";
+shareButton.style.fontSize = "14px";
+
+interactionBar.append(likeButton, likeCount, shareButton);
 
 if (currentUser) {
   const { data: existingLike } = await supabase
