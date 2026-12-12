@@ -1295,53 +1295,6 @@ shareButton.addEventListener("click", async () => {
 
   shareButton.textContent = "✓ Shared";
 });
-    
-    
-const { data: { user: shareUser } } =
-  await supabase.auth.getUser();
-
-if (shareUser) {
-  const { data: existingShare } = await supabase
-    .from("post_shares")
-    .select("id")
-    .eq("post_id", post.id)
-    .eq("user_id", shareUser.id)
-    .maybeSingle();
-
-  if (existingShare) {
-    shareButton.textContent = "✓ Shared";
-    shareButton.disabled = true;
-  }
-}
-
-shareButton.addEventListener("click", async () => {
-  const { data: { user } } = await supabase.auth.getUser();
-
-  if (!user) {
-    alert("Please log in to share posts.");
-    return;
-  }
-
-  shareButton.disabled = true;
-  shareButton.textContent = "Sharing...";
-
-  const { error } = await supabase
-    .from("post_shares")
-    .insert({
-      post_id: post.id,
-      user_id: user.id
-    });
-
-  if (error) {
-    shareButton.disabled = false;
-    shareButton.textContent = "↗ Share";
-    alert("Could not share this post: " + error.message);
-    return;
-  }
-
-  shareButton.textContent = "✓ Shared";
-});
-  
 
 if (currentUser) {
   const { data: existingLike } = await supabase
