@@ -1062,7 +1062,7 @@ feedPosts.sort((a, b) =>
 );
   postsContainer.replaceChildren();
 
-  if (posts.length === 0) {
+  if (feedPosts.length === 0) {
     postsContainer.textContent = "No posts yet. Be the first to share!";
     return;
   }
@@ -1079,6 +1079,16 @@ const { count } = await supabase
     const card = document.createElement("div");
     card.className = "post-card";
     card.style.position = "relative";
+    if (post.is_reshare) {
+  const reshareLabel = document.createElement("div");
+  reshareLabel.textContent = "↻ You reshared this";
+  reshareLabel.style.color = "#16834a";
+  reshareLabel.style.fontSize = "13px";
+  reshareLabel.style.fontWeight = "600";
+  reshareLabel.style.marginBottom = "10px";
+
+  card.appendChild(reshareLabel);
+    }
 
 const postMenu = document.createElement("div");
 postMenu.style.position = "absolute";
