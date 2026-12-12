@@ -1089,10 +1089,6 @@ card.appendChild(authorConnieId);
     const paragraph = document.createElement("p");
     paragraph.textContent = post.content;
     paragraph.style.paddingRight = "35px";
-    
-    if (post.content) {
-      card.appendChild(paragraph);
-    }
 
     if (post.media_url) {
       if (post.media_type === "image") {
@@ -1123,6 +1119,9 @@ card.appendChild(authorConnieId);
     
     const { data: { user: currentUser } } =
   await supabase.auth.getUser();
+    if (post.content) {
+  card.appendChild(paragraph);
+    }
 
 if (currentUser && post.user_id === currentUser.id) {
 
