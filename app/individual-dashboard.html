@@ -473,7 +473,7 @@ if (!notification.is_read) {
   const readButton = document.createElement("button");
   readButton.textContent = "Mark as Read";
 
-  readButton.addEventListener("click", async () => {
+  readButton.addEventListener("click", async (event) => {
      event.stopPropagation();
     readButton.disabled = true;
 
