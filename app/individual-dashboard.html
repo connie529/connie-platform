@@ -403,7 +403,7 @@ viewNotifications.addEventListener("click", () => {
   const notificationsSection =
     document.getElementById("notificationsSection");
 
-  notificationsSection.style.display = "block";
+  notificationsSection.wmstyle.display = "block";
   notificationsSection.scrollIntoView({ behavior: "smooth" });
 
   loadNotifications();
@@ -474,6 +474,7 @@ if (!notification.is_read) {
   readButton.textContent = "Mark as Read";
 
   readButton.addEventListener("click", async () => {
+     event.stopPropagation();
     readButton.disabled = true;
 
     const { error: updateError } = await supabase
@@ -1075,9 +1076,36 @@ const { count } = await supabase
   .from("post_likes")
   .select("*", { count: "exact", head: true })
   .eq("post_id", post.id);
+
     const card = document.createElement("div");
     card.className = "post-card";
+if (notification.post_id) {
+  card.style.cursor = "pointer";
+
+  card.addEventListener("click", () => {
+    const targetPost = document.querySelector(
+      `[data-post-id="${notification.post_id}"]`
+    );
+
+    if (targetPost) {
+      targetPost.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      targetPost.style.outline = "2px solid #16834a";
+
+      setTimeout(() => {
+        targetPost.style.outline = "";
+      }, 2500);
+    } else {
+      alert("This post is not currently loaded in your feed.");
+    }
+  });
+}
     card.style.position = "relative";
+card.dataset.postId = post.id;
+
  if (post.is_reshare) {
   const { data: resharingUser } = await supabase
     .from("public_profiles")
@@ -1360,6 +1388,7 @@ if (post.user_id !== user.id) {
     .insert({
       user_id: post.user_id,
       actor_id: user.id,
+      post_id: post.id,
       type: "post_share",
       title: `${sharerName} reshared your post!`,
       body: `${sharerName} reshared your post.`
