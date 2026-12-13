@@ -1337,6 +1337,7 @@ interactionBar.append(
 const { data: { user: shareUser } } =
   await supabase.auth.getUser();
 
+
 if (shareUser) {
   const { data: existingShare } = await supabase
     .from("post_shares")
@@ -1346,11 +1347,13 @@ if (shareUser) {
     .maybeSingle();
 
   if (existingShare) {
-  shareButton.style.color = "#16834a";
-  shareCountLabel.textContent = `${shareCount ?? 0}`;
-  shareButton.title = "Shared";
-  shareButton.disabled = true;
+    shareButton.style.color = "#16834a";
+    shareCountLabel.textContent = `${shareCount ?? 0}`;
+    shareButton.title = "Shared";
+    shareButton.disabled = true;
+  }
 }
+    
     // Get the name of the person resharing
 const { data: sharerProfile } = await supabase
   .from("public_profiles")
