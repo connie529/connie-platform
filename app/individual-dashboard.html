@@ -2103,7 +2103,6 @@ postsContainer.appendChild(card);
 
   if (error || !user) {
   window.location.href = "individual.html";
-  return;
 } else {
     const { data: profile, error: profileError } = await supabase
       .from("profiles")
