@@ -2102,8 +2102,9 @@ postsContainer.appendChild(card);
   const { data: { user }, error } = await supabase.auth.getUser();
 
   if (error || !user) {
-    window.location.href = "individual.html";
-  } else {
+  window.location.href = "individual.html";
+  return;
+} else {
     const { data: profile, error: profileError } = await supabase
       .from("profiles")
       .select("full_name, connie_id")
