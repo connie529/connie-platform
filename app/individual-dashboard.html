@@ -2119,20 +2119,11 @@ postsContainer.appendChild(card);
     if (profileError) {
   document.getElementById("welcomeMessage").textContent =
     "PROFILE ERROR";
-
-  document.getElementById("connieId").textContent =
-    profileError.message;
-} else {
-      console.log("CONNIE PROFILE:", profile);
-      document.getElementById("welcomeMessage").textContent =
-  "DEBUG: " + JSON.stringify(profile);
+document.getElementById("welcomeMessage").textContent =
+  "DEBUG PROFILE: " + JSON.stringify(profile);
 
 document.getElementById("connieId").textContent =
-  "User ID: " + user.id;
-      document.getElementById("welcomeMessage").textContent =
-        "Welcome, " + profile.full_name + "!";
-                  document.getElementById("connieId").textContent =
-        profile.connie_id;
+  "USER ID: " + user.id;
     }
   }
 const { data: avatarProfile, error: avatarError } = await supabase
