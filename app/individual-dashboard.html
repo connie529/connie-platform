@@ -1337,52 +1337,6 @@ interactionBar.append(
 const { data: { user: shareUser } } =
   await supabase.auth.getUser();
 
-
-if (shareUser) {
-  const { data: existingShare } = await supabase
-    .from("post_shares")
-    .select("id")
-    .eq("post_id", post.id)
-    .eq("user_id", shareUser.id)
-    .maybeSingle();
-
-  if (existingShare) {
-    shareButton.style.color = "#16834a";
-    shareCountLabel.textContent = `${shareCount ?? 0}`;
-    shareButton.title = "Shared";
-    shareButton.disabled = true;
-  }
-}
-    
-    // Get the name of the person resharing
-const { data: sharerProfile } = await supabase
-  .from("public_profiles")
-  .select("full_name")
-  .eq("id", user.id)
-  .single();
-
-const sharerName = sharerProfile?.full_name || "A CONNIE member";
-
-// Notify the original author
-if (post.user_id !== user.id) {
-  const { error: notificationError } = await supabase
-    .from("notifications")
-    .insert({
-      user_id: post.user_id,
-      actor_id: user.id,
-      post_id: post.id,
-      type: "post_share",
-      title: `${sharerName} reshared your post!`,
-      body: `${sharerName} reshared your post.`
-    });
-
-  if (notificationError) {
-    console.error("Reshare notification error:", notificationError);
-  }
-}
-shareButton.title = "Shared";
-    shareButton.disabled = true;
-  }
 }
 
 shareButton.addEventListener("click", async () => {
