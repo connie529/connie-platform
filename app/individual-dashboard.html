@@ -1346,9 +1346,11 @@ if (shareUser) {
     .maybeSingle();
 
   if (existingShare) {
-    shareButton.style.color = "#16834a";
-    shareCountLabel.textContent =
-  `${(shareCount ?? 0) + 1}`;
+  shareButton.style.color = "#16834a";
+  shareCountLabel.textContent = `${shareCount ?? 0}`;
+  shareButton.title = "Shared";
+  shareButton.disabled = true;
+}
     // Get the name of the person resharing
 const { data: sharerProfile } = await supabase
   .from("public_profiles")
