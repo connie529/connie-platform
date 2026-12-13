@@ -1350,6 +1350,7 @@ if (shareUser) {
     shareButton.title = "Shared";
     shareButton.disabled = true;
   }
+  }
     shareButton.addEventListener("click", async () => {
       
   const { data: { user } } = await supabase.auth.getUser();
