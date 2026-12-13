@@ -2320,6 +2320,79 @@ if (acceptedError) {
     myConnections.appendChild(card);
   }
 }
+
+async function loadMyProfileDetails() {
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) return;
+
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("bio, profession, city, skills, education, work_experience")
+    .eq("id", user.id)
+    .single();
+
+  if (error) {
+    document.getElementById("profileSaveMessage").textContent =
+      "Could not load profile: " + error.message;
+    return;
+  }
+
+  document.getElementById("profileBio").value =
+    profile.bio || "";
+
+  document.getElementById("profileProfession").value =
+    profile.profession || "";
+
+  document.getElementById("profileCity").value =
+    profile.city || "";
+
+  document.getElementById("profileSkills").value =
+    profile.skills || "";
+
+  document.getElementById("profileEducation").value =
+    profile.education || "";
+
+  document.getElementById("profileWork").value =
+    profile.work_experience || "";
+}
+
+document.getElementById("saveProfileButton")
+  .addEventListener("click", async () => {
+    const { data: { user }, error: authError } =
+      await supabase.auth.getUser();
+
+    const message =
+      document.getElementById("profileSaveMessage");
+
+    if (authError || !user) {
+      message.textContent = "Please log in first.";
+      return;
+    }
+
+    const { error } = await supabase
+      .from("profiles")
+      .update({
+        bio: document.getElementById("profileBio").value.trim(),
+        profession: document.getElementById("profileProfession").value.trim(),
+        city: document.getElementById("profileCity").value.trim(),
+        skills: document.getElementById("profileSkills").value.trim(),
+        education: document.getElementById("profileEducation").value.trim(),
+        work_experience: document.getElementById("profileWork").value.trim()
+      })
+      .eq("id", user.id);
+
+    if (error) {
+      message.textContent = "Could not save: " + error.message;
+      return;
+    }
+
+    message.textContent = "Profile saved successfully! ✓";
+  });
+
+loadMyProfileDetails();
+  
 </script>
 
 </body>
