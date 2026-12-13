@@ -2123,6 +2123,7 @@ postsContainer.appendChild(card);
   document.getElementById("connieId").textContent =
     profileError.message;
 } else {
+      console.log("CONNIE PROFILE:", profile);
       document.getElementById("welcomeMessage").textContent =
         "Welcome, " + profile.full_name + "!";
                   document.getElementById("connieId").textContent =
