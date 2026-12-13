@@ -1337,9 +1337,21 @@ interactionBar.append(
 const { data: { user: shareUser } } =
   await supabase.auth.getUser();
 
-}
+if (shareUser) {
+  const { data: existingShare } = await supabase
+    .from("post_shares")
+    .select("id")
+    .eq("post_id", post.id)
+    .eq("user_id", shareUser.id)
+    .maybeSingle();
 
-shareButton.addEventListener("click", async () => {
+  if (existingShare) {
+    shareButton.style.color = "#16834a";
+    shareButton.title = "Shared";
+    shareButton.disabled = true;
+  }
+    shareButton.addEventListener("click", async () => {
+      
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
