@@ -205,6 +205,52 @@
 #profileEditSection label:first-of-type {
   margin-top: 10px;
 }
+    
+/* √CONNIE Main Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 72px;
+  background: #0b1b2b;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 3px;
+  box-sizing: border-box;
+  z-index: 1000;
+  border-top: 2px solid #16834a;
+}
+
+.bottom-nav button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 2px;
+}
+
+.bottom-nav button span {
+  font-size: 23px;
+}
+
+.bottom-nav button.active {
+  color: #35c978;
+  font-weight: bold;
+}
+
+body {
+  padding-bottom: 90px;
+}
+    
   </style>
  
  </head>
