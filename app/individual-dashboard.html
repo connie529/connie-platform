@@ -2387,7 +2387,7 @@ async function loadMyProfileDetails() {
 
   const { data: profile, error } = await supabase
     .from("profiles")
-    .select("bio, profession, city, skills, education, work_experience")
+    .select("bio, profession, city, skills, education, work_experience, date_of_birth, show_birthday")
     .eq("id", user.id)
     .single();
 
@@ -2399,6 +2399,11 @@ async function loadMyProfileDetails() {
 
   document.getElementById("profileBio").value =
     profile.bio || "";
+  document.getElementById("profileBirthdate").value =
+    profile.date_of_birth || "";
+
+document.getElementById("showBirthday").checked =
+    profile.show_birthday || false;
 
   document.getElementById("profileProfession").value =
     profile.profession || "";
