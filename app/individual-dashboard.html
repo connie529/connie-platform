@@ -2631,8 +2631,39 @@ document.getElementById("viewProfile").addEventListener("click", async () => {
     });
   }
 
-  document.getElementById("memberComments").textContent =
-    "We'll connect comments here next.";
+  const commentsArea = document.getElementById("memberComments");
+commentsArea.replaceChildren();
+
+const { data: memberPostIds, error: memberPostsError } = await supabase
+  .from("posts")
+  .select("id")
+  .eq("user_id", memberId);
+
+if (memberPostsError) {
+  commentsArea.textContent = "Could not load comments.";
+} else if (!memberPostIds || memberPostIds.length === 0) {
+  commentsArea.textContent = "No comments yet.";
+} else {
+  const postIds = memberPostIds.map(post => post.id);
+
+  const { data: comments, error: commentsError } = await supabase
+    .from("post_comments")
+    .select("content, created_at")
+    .in("post_id", postIds)
+    .order("created_at", { ascending: false });
+
+  if (commentsError) {
+    commentsArea.textContent = "Could not load comments.";
+  } else if (!comments || comments.length === 0) {
+    commentsArea.textContent = "No comments yet.";
+  } else {
+    comments.forEach(comment => {
+      const item = document.createElement("p");
+      item.textContent = comment.content;
+      commentsArea.appendChild(item);
+    });
+  }
+  }
   }
 </script>
 
