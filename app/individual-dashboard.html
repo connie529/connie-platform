@@ -165,6 +165,46 @@
   cursor: pointer;
   font-weight: bold;
     }
+    
+/* Clean profile writing spaces */
+#profileEditSection label {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-weight: bold;
+  color: #10243a;
+  margin-top: 22px;
+  margin-bottom: 6px;
+}
+
+#profileEditSection input,
+#profileEditSection textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 4px;
+  border: none;
+  border-bottom: 1px solid #b8c5d1;
+  border-radius: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  color: #10243a;
+  outline: none;
+}
+
+#profileEditSection textarea {
+  min-height: 65px;
+  resize: vertical;
+}
+
+#profileEditSection input:focus,
+#profileEditSection textarea:focus {
+  border-bottom: 2px solid #16834a;
+}
+
+#profileEditSection label:first-of-type {
+  margin-top: 10px;
+}
   </style>
  
  </head>
