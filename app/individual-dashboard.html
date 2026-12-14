@@ -508,9 +508,28 @@ body {
 
     <input type="file" id="postMedia" accept="image/*,video/*" hidden>
 
-    <button type="button" id="chooseMediaButton" style="background:#159447; color:white; border:0; border-radius:50%; width:42px; height:42px; font-size:26px;">
-      +
-    </button>
+    
+.floating-post-button {
+  position: fixed;
+  right: 22px;
+  bottom: 95px;
+  width: 58px;
+  height: 58px;
+  border: none;
+  border-radius: 50%;
+  background: #16834a;
+  color: white;
+  font-size: 36px;
+  font-weight: 300;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  z-index: 1100;
+}
+
+.floating-post-button:active {
+  transform: scale(0.94);
+}
+    
 
     <div id="mediaPreview"></div>
 
