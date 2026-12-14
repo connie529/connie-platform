@@ -1230,12 +1230,26 @@ postMenu.style.position = "absolute";
 postMenu.style.top = "8px";
 postMenu.style.right = "8px";
 postMenu.style.display = "inline-block";
-const authorName = document.createElement("strong");
+
+    const authorName = document.createElement("strong");
 const profilePicture = document.createElement("div");
+
 profilePicture.className = "profile-picture";
 profilePicture.textContent = "👤";
-card.appendChild(profilePicture);
+
 authorName.textContent = author?.full_name || "CONNIE Member";
+
+profilePicture.style.cursor = "pointer";
+authorName.style.cursor = "pointer";
+
+const openMemberProfile = () => {
+  loadMemberProfile(post.user_id);
+};
+
+profilePicture.addEventListener("click", openMemberProfile);
+authorName.addEventListener("click", openMemberProfile);
+
+card.appendChild(profilePicture);
 card.appendChild(authorName);
     const postMenuButton = document.createElement("button");
 postMenuButton.type = "button";
