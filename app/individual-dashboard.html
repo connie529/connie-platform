@@ -2442,7 +2442,12 @@ document.getElementById("saveProfileButton")
         city: document.getElementById("profileCity").value.trim(),
         skills: document.getElementById("profileSkills").value.trim(),
         education: document.getElementById("profileEducation").value.trim(),
-        work_experience: document.getElementById("profileWork").value.trim()
+        work_experience: document.getElementById("profileWork").value.trim(),
+        date_of_birth:
+  document.getElementById("profileBirthdate").value || null,
+
+show_birthday:
+  document.getElementById("showBirthday").checked
       })
       .eq("id", user.id);
 
