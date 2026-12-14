@@ -2740,6 +2740,60 @@ if (memberPostsError) {
   }
   }
   }
+  
+// √CONNIE Main Navigation
+const navHome = document.getElementById("navHome");
+const navConnections = document.getElementById("navConnections");
+const navMessages = document.getElementById("navMessages");
+const navNotifications = document.getElementById("navNotifications");
+const navProfile = document.getElementById("navProfile");
+
+const navigationButtons = [
+  navHome,
+  navConnections,
+  navMessages,
+  navNotifications,
+  navProfile
+];
+
+function setActiveNavigation(activeButton) {
+  navigationButtons.forEach(button => {
+    button.classList.remove("active");
+  });
+
+  activeButton.classList.add("active");
+}
+
+navHome.addEventListener("click", () => {
+  setActiveNavigation(navHome);
+
+  document.getElementById("postsContainer")
+    .scrollIntoView({ behavior: "smooth" });
+});
+
+navConnections.addEventListener("click", () => {
+  setActiveNavigation(navConnections);
+  document.getElementById("viewConnections").click();
+});
+
+navMessages.addEventListener("click", () => {
+  setActiveNavigation(navMessages);
+  document.getElementById("viewMessages").click();
+});
+
+navNotifications.addEventListener("click", () => {
+  setActiveNavigation(navNotifications);
+  document.getElementById("viewNotifications").click();
+});
+
+navProfile.addEventListener("click", () => {
+  setActiveNavigation(navProfile);
+  document.getElementById("viewProfile").click();
+});
+
+// Home is selected when the dashboard first opens
+setActiveNavigation(navHome);
+  
 </script>
 
 </body>
