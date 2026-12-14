@@ -490,9 +490,18 @@ body {
 <div class="post-composer" style="background:transparent; border:none; padding:12px 0;">
   <h3>Share something with your community</h3>
 
-  <button type="button" id="composerPrompt" style="display:block; width:100%; text-align:left; padding:18px 0; border:0; background:transparent; font-size:17px; color:#777;">
-    What's on your mind?
+  <div class="home-search">
+  <span>🔍</span>
+  <input
+    type="search"
+    id="globalSearch"
+    placeholder="Search members, posts, businesses..."
+    autocomplete="off"
+  >
+  <button type="button" id="globalSearchButton">
+    Search
   </button>
+  </div>
 
   <div id="composerExpanded" style="display:none;">
     <textarea id="postContent" placeholder="What's on your mind?" style="width:100%; min-height:100px; border:0; outline:none;"></textarea>
