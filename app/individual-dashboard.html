@@ -2489,6 +2489,61 @@ show_birthday:
 
 loadMyProfileDetails();
   
+document.getElementById("viewProfile").addEventListener("click", async () => {
+  const section = document.getElementById("publicProfileSection");
+
+  section.style.display = "block";
+  section.scrollIntoView({ behavior: "smooth" });
+
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    alert("Please log in first.");
+    return;
+  }
+
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("full_name, connie_id, bio, profession, city, skills, education, work_experience, date_of_birth, show_birthday")
+    .eq("id", user.id)
+    .single();
+
+  if (error) {
+    alert("Could not load profile: " + error.message);
+    return;
+  }
+
+  document.getElementById("publicProfileName").textContent =
+    profile.full_name || "";
+
+  document.getElementById("publicProfileId").textContent =
+    "CONNIE ID: " + (profile.connie_id || "");
+
+  document.getElementById("publicBio").textContent =
+    profile.bio || "Not added yet";
+
+  document.getElementById("publicProfession").textContent =
+    profile.profession || "Not added yet";
+
+  document.getElementById("publicCity").textContent =
+    profile.city || "Not added yet";
+
+  document.getElementById("publicSkills").textContent =
+    profile.skills || "Not added yet";
+
+  document.getElementById("publicEducation").textContent =
+    profile.education || "Not added yet";
+
+  document.getElementById("publicWork").textContent =
+    profile.work_experience || "Not added yet";
+
+  document.getElementById("publicBirthday").textContent =
+    profile.show_birthday && profile.date_of_birth
+      ? "Birthday: " + profile.date_of_birth
+      : "";
+});
+  
 </script>
 
 </body>
