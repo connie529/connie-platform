@@ -2793,7 +2793,9 @@ if (memberPostsError) {
   }
   }
   
-// √CONNIE Main Navigation
+
+// √CONNIE Main Navigation Controller
+
 const navHome = document.getElementById("navHome");
 const navConnections = document.getElementById("navConnections");
 const navMessages = document.getElementById("navMessages");
@@ -2808,16 +2810,79 @@ const navigationButtons = [
   navProfile
 ];
 
-function setActiveNavigation(activeButton) {
+const dashboardSections = [
+  "homeSection",
+  "connectionsSection",
+  "messagesSection",
+  "notificationsSection",
+  "profilePictureSection",
+  "profileEditSection",
+  "publicProfileSection"
+];
+
+function showDashboardPage(page, activeButton) {
+  dashboardSections.forEach(id => {
+    const section = document.getElementById(id);
+    if (section) section.style.display = "none";
+  });
+
   navigationButtons.forEach(button => {
     button.classList.remove("active");
   });
 
   activeButton.classList.add("active");
+
+  if (page === "profile") {
+    document.getElementById("profilePictureSection").style.display = "block";
+    document.getElementById("profileEditSection").style.display = "block";
+    document.getElementById("publicProfileSection").style.display = "block";
+
+    document.getElementById("viewProfile").click();
+    return;
+  }
+
+  document.getElementById(page).style.display = "block";
+
+  if (page === "messagesSection") {
+    loadMessageConnections();
+  }
+
+  if (page === "notificationsSection") {
+    loadNotifications();
+  }
+
+  if (page === "connectionsSection") {
+    if (typeof loadConnections === "function") {
+      loadConnections();
+    }
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 navHome.addEventListener("click", () => {
-  setActiveNavigation(navHome);
+  showDashboardPage("homeSection", navHome);
+});
+
+navConnections.addEventListener("click", () => {
+  showDashboardPage("connectionsSection", navConnections);
+});
+
+navMessages.addEventListener("click", () => {
+  showDashboardPage("messagesSection", navMessages);
+});
+
+navNotifications.addEventListener("click", () => {
+  showDashboardPage("notificationsSection", navNotifications);
+});
+
+navProfile.addEventListener("click", () => {
+  showDashboardPage("profile", navProfile);
+});
+
+// Open Home when dashboard loads
+showDashboardPage("homeSection", navHome);
+  
 
   document.getElementById("postsContainer")
     .scrollIntoView({ behavior: "smooth" });
