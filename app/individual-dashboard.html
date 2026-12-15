@@ -2887,30 +2887,6 @@ showDashboardPage("homeSection", navHome);
   document.getElementById("postsContainer")
     .scrollIntoView({ behavior: "smooth" });
 });
-
-navConnections.addEventListener("click", () => {
-  setActiveNavigation(navConnections);
-  document.getElementById("viewConnections").click();
-});
-
-navMessages.addEventListener("click", () => {
-  setActiveNavigation(navMessages);
-  document.getElementById("viewMessages").click();
-});
-
-navNotifications.addEventListener("click", () => {
-  setActiveNavigation(navNotifications);
-  document.getElementById("viewNotifications").click();
-});
-
-navProfile.addEventListener("click", () => {
-  setActiveNavigation(navProfile);
-  document.getElementById("viewProfile").click();
-});
-
-// Home is selected when the dashboard first opens
-setActiveNavigation(navHome);
-
   
 // √CONNIE Member Search
 const globalSearch = document.getElementById("globalSearch");
