@@ -2822,6 +2822,82 @@ navProfile.addEventListener("click", () => {
 
 // Home is selected when the dashboard first opens
 setActiveNavigation(navHome);
+
+  
+// √CONNIE Member Search
+const globalSearch = document.getElementById("globalSearch");
+const globalSearchButton = document.getElementById("globalSearchButton");
+const globalSearchResults = document.getElementById("globalSearchResults");
+
+globalSearchButton.addEventListener("click", async () => {
+  const query = globalSearch.value.trim();
+  globalSearchResults.style.display = "block";
+  globalSearchResults.replaceChildren();
+
+  if (!query) {
+    globalSearchResults.textContent = "Enter a name, username or CONNIE ID.";
+    return;
+  }
+
+  const safeQuery = query.replace(/[^a-zA-Z0-9_\-\s]/g, "").trim();
+
+  if (!safeQuery) {
+    globalSearchResults.textContent = "Please enter a valid search term.";
+    return;
+  }
+
+  globalSearchResults.textContent = "Searching members...";
+
+  const { data, error } = await supabase
+    .from("member_directory")
+    .select("id, full_name, username, connie_id")
+    .or(
+      `full_name.ilike.%${safeQuery}%,username.ilike.%${safeQuery}%,connie_id.ilike.%${safeQuery}%`
+    )
+    .limit(20);
+
+  globalSearchResults.replaceChildren();
+
+  if (error) {
+    globalSearchResults.textContent = "Could not search members. Please try again.";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    globalSearchResults.textContent = "No matching members found.";
+    return;
+  }
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Members";
+  globalSearchResults.appendChild(heading);
+
+  data.forEach(member => {
+    const item = document.createElement("div");
+    item.style.padding = "12px";
+    item.style.borderBottom = "1px solid #ddd";
+    item.style.cursor = "pointer";
+
+    const name = document.createElement("strong");
+    name.textContent = member.full_name || "CONNIE Member";
+
+    const details = document.createElement("p");
+    details.textContent =
+      `@${member.username || ""} · ${member.connie_id || ""}`;
+
+    item.appendChild(name);
+    item.appendChild(details);
+
+    item.addEventListener("click", async () => {
+      await loadMemberProfile(member.id);
+      document.getElementById("publicProfileSection")
+        .scrollIntoView({ behavior: "smooth" });
+    });
+
+    globalSearchResults.appendChild(item);
+  });
+});
   
 </script>
 
