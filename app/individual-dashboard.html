@@ -1487,43 +1487,6 @@ videoFrame.style.marginTop = "10px";
 
 video.parentNode.insertBefore(videoFrame, video);
 videoFrame.appendChild(video);
-
-const expandButton = document.createElement("button");
-expandButton.type = "button";
-expandButton.textContent = "⛶";
-expandButton.title = "Open full video viewer";
-expandButton.style.position = "absolute";
-expandButton.style.top = "12px";
-expandButton.style.right = "12px";
-expandButton.style.background = "rgba(0,0,0,0.7)";
-expandButton.style.color = "white";
-expandButton.style.border = "none";
-expandButton.style.borderRadius = "8px";
-expandButton.style.padding = "10px 14px";
-expandButton.style.fontSize = "22px";
-expandButton.style.cursor = "pointer";
-
-expandButton.addEventListener("click", () => {
-  videoObserver.unobserve(video);
-  video.pause();
-
-  videoViewerContent.appendChild(video);
-  videoViewer.style.display = "flex";
-
-  video.play().catch(() => {});
-
-  closeVideoViewer.onclick = () => {
-    video.pause();
-
-    videoFrame.appendChild(video);
-    videoViewer.style.display = "none";
-    videoObserver.observe(video);
-  };
-});
-
-videoFrame.appendChild(expandButton);
-        
-        
       }
     }
     
