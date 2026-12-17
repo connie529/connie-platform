@@ -1454,7 +1454,10 @@ const videoObserver = new IntersectionObserver((entries) => {
         }
       });
 
-      entry.target.muted = true;
+      if (!entry.target.dataset.hasPlayed) {
+  entry.target.muted = true;
+  entry.target.dataset.hasPlayed = "true";
+      }
       entry.target.play().catch(() => {
         // Playback may be blocked by the browser.
       });
