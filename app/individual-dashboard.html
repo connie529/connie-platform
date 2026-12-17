@@ -1442,15 +1442,22 @@ card.appendChild(authorConnieId);
         video.style.borderRadius = "10px";
         video.style.marginTop = "10px";
         card.appendChild(video);
-        const videoObserver = new IntersectionObserver((entries) => {
+        
+const videoObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting || entry.intersectionRatio < 0.25) {
       entry.target.pause();
+    } else {
+      entry.target.muted = true;
+      entry.target.play().catch(() => {
+        // Playback may be blocked by the browser.
+      });
     }
   });
 }, {
   threshold: [0, 0.25]
 });
+        
 
 videoObserver.observe(video);
       }
