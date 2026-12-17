@@ -1472,6 +1472,51 @@ const videoObserver = new IntersectionObserver((entries) => {
         
 
 videoObserver.observe(video);
+        
+const videoViewer = document.getElementById("videoViewer");
+const videoViewerContent = document.getElementById("videoViewerContent");
+const closeVideoViewer = document.getElementById("closeVideoViewer");
+
+const videoPlaceholder = document.createComment("video position");
+video.parentNode.insertBefore(videoPlaceholder, video);
+
+const expandButton = document.createElement("button");
+expandButton.type = "button";
+expandButton.textContent = "⛶ Open video viewer";
+expandButton.style.display = "block";
+expandButton.style.width = "100%";
+expandButton.style.padding = "10px";
+expandButton.style.marginTop = "8px";
+expandButton.style.borderRadius = "8px";
+expandButton.style.border = "none";
+expandButton.style.background = "#087f4b";
+expandButton.style.color = "white";
+expandButton.style.cursor = "pointer";
+
+expandButton.addEventListener("click", () => {
+  videoObserver.unobserve(video);
+  video.pause();
+
+  videoViewerContent.appendChild(video);
+  videoViewer.style.display = "flex";
+
+  video.play().catch(() => {});
+
+  closeVideoViewer.onclick = () => {
+    video.pause();
+
+    videoPlaceholder.parentNode.insertBefore(
+      video,
+      videoPlaceholder
+    );
+
+    videoViewer.style.display = "none";
+    videoObserver.observe(video);
+  };
+});
+
+card.appendChild(expandButton);
+        
       }
     }
     
