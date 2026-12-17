@@ -2993,6 +2993,25 @@ globalSearchButton.addEventListener("click", async () => {
 });
   
 </script>
+<div id="videoViewer"
+  style="display:none; position:fixed; inset:0;
+  background:#000; z-index:99999;
+  align-items:center; justify-content:center;">
 
+  <button id="closeVideoViewer"
+    type="button"
+    style="position:absolute; top:20px; right:20px;
+    z-index:100000; background:#222; color:white;
+    border:none; border-radius:50%; padding:12px;
+    font-size:22px;">
+    ✕
+  </button>
+
+  <div id="videoViewerContent"
+    style="width:100%; max-width:900px;">
+  </div>
+
+</div>
+  
 </body>
 </html>
