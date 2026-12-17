@@ -1435,6 +1435,8 @@ card.appendChild(authorConnieId);
         const video = document.createElement("video");
         video.src = post.media_url;
         video.controls = true;
+        video.setAttribute("controlsList", "nodownload");
+video.style.backgroundColor = "#000";
         video.playsInline = true;
         video.preload = "metadata";
         video.style.width = "100%";
