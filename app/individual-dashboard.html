@@ -1906,20 +1906,36 @@ commentsToggleButton.textContent = `🗨 ${comments.length}`;
    
 for (const comment of comments || []) {
   const commentCard = document.createElement("div");
-  const { data: commentAuthor } = await supabase
+
+const { data: commentAuthor } = await supabase
   .from("member_directory")
-  .select("connie_id")
+  .select("full_name, connie_id")
   .eq("id", comment.user_id)
   .single();
 
-const commentAuthorId = document.createElement("p");
-commentAuthorId.textContent =
-  commentAuthor?.connie_id || "CONNIE Member";
+const commentAuthorId = document.createElement("div");
 
-commentAuthorId.style.fontSize = "11px";
-commentAuthorId.style.fontWeight = "bold";
-commentAuthorId.style.color = "#16834a";
-commentAuthorId.style.margin = "0 0 5px 0";
+const commentAuthorName = document.createElement("div");
+commentAuthorName.textContent =
+  commentAuthor?.full_name || "CONNIE Member";
+
+commentAuthorName.style.fontSize = "14px";
+commentAuthorName.style.fontWeight = "bold";
+commentAuthorName.style.color = "#17243a";
+
+const commentAuthorConnieId = document.createElement("div");
+commentAuthorConnieId.textContent =
+  commentAuthor?.connie_id || "";
+
+commentAuthorConnieId.style.fontSize = "11px";
+commentAuthorConnieId.style.color = "#16834a";
+
+commentAuthorId.append(
+  commentAuthorName,
+  commentAuthorConnieId
+);
+
+commentAuthorId.style.margin = "0 0 8px 0";
   commentCard.className = "post-card";
   commentCard.style.position = "relative";
 
