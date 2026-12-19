@@ -2411,6 +2411,46 @@ replyCard.appendChild(replyMenu);
 }
 
   repliesContainer.appendChild(replyCard);
+  if (feedUser && feedUser.id !== reply.user_id) {
+  let replyViewRecorded = false;
+
+  const replyViewObserver = new IntersectionObserver(
+    async (entries) => {
+      const entry = entries[0];
+
+      if (
+        !entry.isIntersecting ||
+        entry.intersectionRatio < 0.5 ||
+        replyViewRecorded
+      ) {
+        return;
+      }
+
+      replyViewRecorded = true;
+      replyViewObserver.disconnect();
+
+      const { error: replyViewError } = await supabase
+        .from("reply_views")
+        .insert({
+          reply_id: reply.id,
+          user_id: feedUser.id
+        });
+
+      if (!replyViewError) {
+        const { count } = await supabase
+          .from("reply_views")
+          .select("*", { count: "exact", head: true })
+          .eq("reply_id", reply.id);
+
+        replyViewsLabel.textContent =
+          `👁 ${count ?? 0} views`;
+      }
+    },
+    { threshold: 0.5 }
+  );
+
+  replyViewObserver.observe(replyCard);
+  }
 }
     
   }
