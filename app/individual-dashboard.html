@@ -1328,6 +1328,12 @@ const { data: author } = await supabase.from("public_profiles")
   .single();
 const { count } = await supabase
   .from("post_likes")
+    
+const { count: viewCount } = await supabase
+  .from("post_views")
+  .select("*", { count: "exact", head: true })
+  .eq("post_id", post.id);
+    
   .select("*", { count: "exact", head: true })
   .eq("post_id", post.id);
 
