@@ -2481,6 +2481,46 @@ commentCard.append(
 );
 
 commentsContainer.appendChild(commentCard);
+  if (feedUser && feedUser.id !== comment.user_id) {
+  let commentViewRecorded = false;
+
+  const commentViewObserver = new IntersectionObserver(
+    async (entries) => {
+      const entry = entries[0];
+
+      if (
+        !entry.isIntersecting ||
+        entry.intersectionRatio < 0.5 ||
+        commentViewRecorded
+      ) {
+        return;
+      }
+
+      commentViewRecorded = true;
+      commentViewObserver.disconnect();
+
+      const { error: commentViewError } = await supabase
+        .from("comment_views")
+        .insert({
+          comment_id: comment.id,
+          user_id: feedUser.id
+        });
+
+      if (!commentViewError) {
+        const { count } = await supabase
+          .from("comment_views")
+          .select("*", { count: "exact", head: true })
+          .eq("comment_id", comment.id);
+
+        commentViewsLabel.textContent =
+          `👁 ${count ?? 0} views`;
+      }
+    },
+    { threshold: 0.5 }
+  );
+
+  commentViewObserver.observe(commentCard);
+  }
 await loadReplies();
 }
   
