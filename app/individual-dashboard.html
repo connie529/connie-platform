@@ -2505,6 +2505,56 @@ card.append(interactionBar, commentsPanel);
 loadComments();
 
 postsContainer.appendChild(card);
+    
+let viewRecorded = false;
+
+const postViewObserver = new IntersectionObserver(
+  async (entries) => {
+    const entry = entries[0];
+
+    if (
+      !entry.isIntersecting ||
+      entry.intersectionRatio < 0.5 ||
+      viewRecorded
+    ) {
+      return;
+    }
+
+    if (!feedUser || feedUser.id === post.user_id) {
+      postViewObserver.disconnect();
+      return;
+    }
+
+    viewRecorded = true;
+    postViewObserver.disconnect();
+
+    const { error: viewError } = await supabase
+      .from("post_views")
+      .insert({
+        post_id: post.id,
+        user_id: feedUser.id
+      });
+
+    if (viewError && viewError.code !== "23505") {
+      console.error("Post view error:", viewError);
+      return;
+    }
+
+    if (!viewError) {
+      const { count: updatedViewCount } = await supabase
+        .from("post_views")
+        .select("*", { count: "exact", head: true })
+        .eq("post_id", post.id);
+
+      viewCountLabel.textContent =
+        `👁️ ${updatedViewCount ?? 0} views`;
+    }
+  },
+  { threshold: 0.5 }
+);
+
+postViewObserver.observe(card);
+    
 }
 }
   const { data: { user }, error } = await supabase.auth.getUser();
