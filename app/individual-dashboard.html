@@ -2281,6 +2281,18 @@ replyAuthorId.style.margin = "0 0 5px 0";
   const replyText = document.createElement("p");
   replyText.textContent = "" + reply.content;
 
+  const replyViewsLabel = document.createElement("span");
+replyViewsLabel.textContent = "👁 0 views";
+replyViewsLabel.style.fontSize = "11px";
+replyViewsLabel.style.color = "#555";
+
+const { count: replyViewCount } = await supabase
+  .from("reply_views")
+  .select("*", { count: "exact", head: true })
+  .eq("reply_id", reply.id);
+
+replyViewsLabel.textContent =
+  `👁 ${replyViewCount ?? 0} views`;
   replyCard.append(
   replyAuthorId,
   replyText
