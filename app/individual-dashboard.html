@@ -1734,6 +1734,10 @@ shareButton.style.cursor = "pointer";
   }
 });
 
+
+let currentLikeCount = count ?? 0;
+let likeProcessing = false;
+
 if (currentUser) {
   const { data: existingLike } = await supabase
     .from("post_likes")
@@ -1744,49 +1748,92 @@ if (currentUser) {
 
   if (existingLike) {
     likeButton.textContent = "♥️";
-likeButton.style.color = "red";
-    likeButton.disabled = true;
+    likeButton.style.color = "red";
   }
 }
 
 likeButton.addEventListener("click", async () => {
-  const { data: { user } } = await supabase.auth.getUser();
+  if (likeProcessing) return;
 
-  if (!user) {
-    alert("Please log in to like posts.");
-    return;
-  }
-
-  const { error } = await supabase
-    .from("post_likes")
-    .insert({
-      post_id: post.id,
-      user_id: user.id
-    });
-
-  if (error) {
-    alert("You may have already liked this post.");
-    return;
-  }
-
-  likeButton.textContent = "♥️";
-  likeCount.textContent = ` ${(count ?? 0) + 1} likes`;
+  likeProcessing = true;
   likeButton.disabled = true;
 
-  if (post.user_id !== user.id) {
-    const { error: notificationError } = await supabase
-      .from("notifications")
-      .insert({
-        user_id: post.user_id,
-        actor_id: user.id,
-        type: "post_like",
-        title: "Someone liked your post!",
-        body: "Someone liked your post."
-      });
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
 
-    if (notificationError) {
-      console.error("Notification error:", notificationError);
+    if (!user) {
+      alert("Please log in to like posts.");
+      return;
     }
+
+    const { data: existingLike, error: checkError } =
+      await supabase
+        .from("post_likes")
+        .select("id")
+        .eq("post_id", post.id)
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (checkError) {
+      alert("Could not check your like: " + checkError.message);
+      return;
+    }
+
+    if (existingLike) {
+      // Unlike the post
+      const { error } = await supabase
+        .from("post_likes")
+        .delete()
+        .eq("id", existingLike.id);
+
+      if (error) {
+        alert("Could not unlike this post: " + error.message);
+        return;
+      }
+
+      currentLikeCount = Math.max(0, currentLikeCount - 1);
+      likeButton.textContent = "🤍";
+      likeButton.style.color = "";
+      likeCount.textContent = `${currentLikeCount} likes`;
+
+    } else {
+      // Like the post
+      const { error } = await supabase
+        .from("post_likes")
+        .insert({
+          post_id: post.id,
+          user_id: user.id
+        });
+
+      if (error) {
+        alert("Could not like this post: " + error.message);
+        return;
+      }
+
+      currentLikeCount++;
+      likeButton.textContent = "♥️";
+      likeButton.style.color = "red";
+      likeCount.textContent = `${currentLikeCount} likes`;
+
+      if (post.user_id !== user.id) {
+        const { error: notificationError } = await supabase
+          .from("notifications")
+          .insert({
+            user_id: post.user_id,
+            actor_id: user.id,
+            type: "post_like",
+            title: "Someone liked your post!",
+            body: "Someone liked your post."
+          });
+
+        if (notificationError) {
+          console.error("Notification error:", notificationError);
+        }
+      }
+    }
+  } finally {
+    likeProcessing = false;
+    likeButton.disabled = false;
   }
 });
   
