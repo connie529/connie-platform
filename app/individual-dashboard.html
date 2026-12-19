@@ -1997,6 +1997,18 @@ commentAuthorId.style.margin = "0 0 8px 0";
   commentCard.style.position = "relative";
 
   const commentText = document.createElement("p");
+  const commentViewsLabel = document.createElement("span");
+commentViewsLabel.textContent = "👁 0 views";
+commentViewsLabel.style.fontSize = "12px";
+commentViewsLabel.style.color = "#555";
+
+const { count: commentViewCount } = await supabase
+  .from("comment_views")
+  .select("*", { count: "exact", head: true })
+  .eq("comment_id", comment.id);
+
+commentViewsLabel.textContent =
+  `👁 ${commentViewCount ?? 0} views`;
   const commentLikeButton = document.createElement("button");
 commentLikeButton.type = "button";
 commentLikeButton.textContent = "♥️";
