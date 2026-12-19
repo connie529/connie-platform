@@ -2295,7 +2295,9 @@ replyViewsLabel.textContent =
   `👁 ${replyViewCount ?? 0} views`;
   replyCard.append(
   replyAuthorId,
-  replyText
+  replyText,
+  replyViewsLabel
+);
 );
 
   const { data: { user: currentUser } } =
