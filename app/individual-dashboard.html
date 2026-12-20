@@ -2452,7 +2452,8 @@ replyCard.appendChild(replyMenu);
   replyViewObserver.observe(replyCard);
   }
 }
-    
+  }
+  
 async function sendReply() {
   const { data: { user } } = await supabase.auth.getUser();
 
