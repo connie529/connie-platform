@@ -1996,7 +1996,6 @@ commentAuthorId.style.margin = "0 0 8px 0";
   commentCard.className = "post-card";
   commentCard.style.position = "relative";
 
-  const commentText = document.createElement("p");
   const commentViewsLabel = document.createElement("span");
 commentViewsLabel.textContent = "👁 0 views";
 commentViewsLabel.style.fontSize = "12px";
@@ -2009,6 +2008,8 @@ const { count: commentViewCount } = await supabase
 
 commentViewsLabel.textContent =
   `👁 ${commentViewCount ?? 0} views`;
+  
+  const commentText = document.createElement("p");
   const commentLikeButton = document.createElement("button");
 commentLikeButton.type = "button";
 commentLikeButton.textContent = "♥️";
