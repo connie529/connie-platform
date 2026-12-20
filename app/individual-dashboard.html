@@ -2008,8 +2008,7 @@ const { count: commentViewCount } = await supabase
 
 commentViewsLabel.textContent =
   `👁 ${commentViewCount ?? 0} views`;
-  
-  const commentText = document.createElement("p");
+ const commentText = document.createElement("p");
   const commentLikeButton = document.createElement("button");
 commentLikeButton.type = "button";
 commentLikeButton.textContent = "♥️";
