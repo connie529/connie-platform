@@ -2268,7 +2268,8 @@ repliesToggleButton.addEventListener("click", async () => {
       repliesContainer.textContent = "Could not load replies.";
       return;
     }
-
+repliesToggleButton.textContent =
+  `🗨 ${replies?.length || 0} replies`;
     
 for (const reply of replies || []) {
   const replyCard = document.createElement("div");
