@@ -2007,7 +2007,7 @@ commentAuthorId.style.margin = "0 0 8px 0";
   commentCard.style.position = "relative";
 
   const commentViewsLabel = document.createElement("span");
-commentViewsLabel.textContent = "👁 0 views";
+commentViewsLabel.textContent = "📊 0 views";
 commentViewsLabel.style.fontSize = "12px";
 commentViewsLabel.style.color = "#555";
 
@@ -2141,7 +2141,7 @@ if (currentUser && comment.user_id === currentUser.id) {
 
   const editCommentButton = document.createElement("button");
   editCommentButton.type = "button";
-  editCommentButton.textContent = "🖋️Edit";
+  editCommentButton.textContent = "✍🏻Edit";
 
   editCommentButton.addEventListener("click", () => {
   const editor = document.createElement("div");
@@ -2407,7 +2407,7 @@ replyCard.appendChild(replyMenu);
 }
 
   const replyViewsLabel = document.createElement("span");
-replyViewsLabel.textContent = "👁 0 views";
+replyViewsLabel.textContent = "📊 0 views";
 replyViewsLabel.style.fontSize = "11px";
 replyViewsLabel.style.color = "#555";
 
@@ -2417,7 +2417,7 @@ const { count: replyViewCount } = await supabase
   .eq("reply_id", reply.id);
 
 replyViewsLabel.textContent =
-  `👁 ${replyViewCount ?? 0} views`;
+  `📊 ${replyViewCount ?? 0} views`;
 
 replyCard.appendChild(replyViewsLabel);
   repliesContainer.appendChild(replyCard);
@@ -2659,7 +2659,7 @@ const postViewObserver = new IntersectionObserver(
         .eq("post_id", post.id);
 
       viewCountLabel.textContent =
-        `👁️ ${updatedViewCount ?? 0} views`;
+        `📊 ${updatedViewCount ?? 0} views`;
     }
   },
   { threshold: 0.5 }
