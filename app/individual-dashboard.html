@@ -2472,12 +2472,13 @@ const commentActionsRow = document.createElement("div");
 commentActionsRow.style.display = "flex";
 commentActionsRow.style.alignItems = "center";
 commentActionsRow.style.gap = "12px";
-
 commentActionsRow.append(
   commentLikeButton,
   commentLikeCount,
+  commentViewsLabel,
   repliesToggleButton
 );
+
 commentCard.append(
   commentAuthorId,
   commentText,
