@@ -2420,6 +2420,45 @@ replyViewsLabel.textContent =
 
 replyCard.appendChild(replyViewsLabel);
   repliesContainer.appendChild(replyCard);
+  let replyViewRecorded = false;
+
+const replyViewObserver = new IntersectionObserver(
+  async (entries) => {
+    const entry = entries[0];
+
+    if (
+      !entry.isIntersecting ||
+      entry.intersectionRatio < 0.5 ||
+      replyViewRecorded
+    ) {
+      return;
+    }
+
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user || user.id === reply.user_id) {
+      replyViewObserver.disconnect();
+      return;
+    }
+
+    replyViewRecorded = true;
+    replyViewObserver.disconnect();
+
+    const { error: replyViewError } = await supabase
+      .from("reply_views")
+      .insert({
+        reply_id: reply.id,
+        user_id: user.id
+      });
+
+    if (replyViewError && replyViewError.code !== "23505") {
+      console.error("Reply view error:", replyViewError);
+    }
+  },
+  { threshold: 0.5 }
+);
+
+replyViewObserver.observe(replyCard);
   }
   }
   
