@@ -588,7 +588,7 @@ body {
   </button>
 
   <button type="button" id="navConnections">
-    <span>♧</span>
+    <span>👥</span>
     Connections
   </button>
 
@@ -2017,7 +2017,7 @@ const { count: commentViewCount } = await supabase
   .eq("comment_id", comment.id);
 
 commentViewsLabel.textContent =
-  `👁 ${commentViewCount ?? 0} views`;
+  `📊 ${commentViewCount ?? 0} views`;
  const commentText = document.createElement("p");
   const commentLikeButton = document.createElement("button");
 commentLikeButton.type = "button";
@@ -2323,7 +2323,7 @@ if (currentUser && reply.user_id === currentUser.id) {
 
   const editReplyButton = document.createElement("button");
   editReplyButton.type = "button";
-  editReplyButton.textContent = "🖋️Edit";
+  editReplyButton.textContent = "✍🏻Edit";
 
   editReplyButton.addEventListener("click", () => {
   const editor = document.createElement("div");
