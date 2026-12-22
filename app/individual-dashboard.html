@@ -894,7 +894,17 @@ document.getElementById("sendMessageButton")
       messageStatus.textContent = "Please log in first.";
       return;
     }
+const content = messageInput.value.trim();
 
+if (!content) {
+  messageStatus.textContent = "Please type a message.";
+  return;
+}
+
+if (!selectedReceiverId) {
+  messageStatus.textContent = "Please select a member first.";
+  return;
+}
     const sendButton = document.getElementById("sendMessageButton");
     sendButton.disabled = true;
     messageStatus.textContent = "Sending...";
