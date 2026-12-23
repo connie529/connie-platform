@@ -1379,14 +1379,31 @@ postMenu.style.right = "8px";
 postMenu.style.display = "inline-block";
 
     const authorName = document.createElement("strong");
-const profilePicture = document.createElement("div");
+const profilePicture = document.createElement("img");
 
 profilePicture.className = "profile-picture";
-profilePicture.textContent = "👤";
+profilePicture.style.width = "42px";
+profilePicture.style.height = "42px";
+profilePicture.style.borderRadius = "50%";
+profilePicture.style.objectFit = "cover";
+profilePicture.style.backgroundColor = "#e5e5e5";
+profilePicture.style.cursor = "pointer";
+
+profilePicture.alt = author?.full_name
+  ? `${author.full_name}'s profile picture`
+  : "Member profile picture";
+
+if (author?.avatar_path) {
+  const { data: signedImage } = await supabase.storage
+    .from("profile-pictures")
+    .createSignedUrl(author.avatar_path, 3600);
+
+  if (signedImage?.signedUrl) {
+    profilePicture.src = signedImage.signedUrl;
+  }
+}
 
 authorName.textContent = author?.full_name || "CONNIE Member";
-
-profilePicture.style.cursor = "pointer";
 authorName.style.cursor = "pointer";
 
 const openMemberProfile = () => {
