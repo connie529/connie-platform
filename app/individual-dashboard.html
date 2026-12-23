@@ -2695,7 +2695,7 @@ postViewObserver.observe(card);
 } else {
     const { data: profile, error: profileError } = await supabase
       .from("profiles")
-      .select("full_name, connie_id")
+      .select("full_name, connie_id, avatar_path")
       .eq("id", user.id)
       .single();
     
