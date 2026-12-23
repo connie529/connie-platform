@@ -1981,11 +1981,33 @@ const { data: commentAuthor } = await supabase
   .single();
 
 const commentAuthorId = document.createElement("div");
+commentAuthorId.style.display = "flex";
+commentAuthorId.style.alignItems = "center";
+commentAuthorId.style.gap = "9px";
+commentAuthorId.style.margin = "0 0 8px 0";
+
+const commentAuthorAvatar = document.createElement("img");
+commentAuthorAvatar.style.width = "40px";
+commentAuthorAvatar.style.height = "40px";
+commentAuthorAvatar.style.borderRadius = "50%";
+commentAuthorAvatar.style.objectFit = "cover";
+commentAuthorAvatar.style.flexShrink = "0";
+
+if (commentAuthor?.avatar_path) {
+  const { data: signedImage } = await supabase.storage
+    .from("profile-pictures")
+    .createSignedUrl(commentAuthor.avatar_path, 3600);
+
+  if (signedImage?.signedUrl) {
+    commentAuthorAvatar.src = signedImage.signedUrl;
+  }
+}
+
+const commentAuthorDetails = document.createElement("div");
 
 const commentAuthorName = document.createElement("div");
 commentAuthorName.textContent =
   commentAuthor?.full_name || "CONNIE Member";
-
 commentAuthorName.style.fontSize = "14px";
 commentAuthorName.style.fontWeight = "bold";
 commentAuthorName.style.color = "#17243a";
@@ -1993,16 +2015,18 @@ commentAuthorName.style.color = "#17243a";
 const commentAuthorConnieId = document.createElement("div");
 commentAuthorConnieId.textContent =
   commentAuthor?.connie_id || "";
-
 commentAuthorConnieId.style.fontSize = "11px";
 commentAuthorConnieId.style.color = "#16834a";
 
-commentAuthorId.append(
+commentAuthorDetails.append(
   commentAuthorName,
   commentAuthorConnieId
 );
 
-commentAuthorId.style.margin = "0 0 8px 0";
+commentAuthorId.append(
+  commentAuthorAvatar,
+  commentAuthorDetails
+);
   commentCard.className = "post-card";
   commentCard.style.position = "relative";
 
