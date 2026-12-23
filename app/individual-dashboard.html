@@ -1332,8 +1332,9 @@ feedPosts.sort((a, b) =>
   }
 
   for (const post of feedPosts) {
-const { data: author } = await supabase.from("public_profiles")
-  .select("full_name, connie_id")
+const { data: author } = await supabase
+  .from("member_directory")
+  .select("full_name, connie_id, avatar_path")
   .eq("id", post.user_id)
   .single();
 const { count } = await supabase
