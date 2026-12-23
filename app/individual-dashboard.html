@@ -1413,8 +1413,33 @@ const openMemberProfile = () => {
 profilePicture.addEventListener("click", openMemberProfile);
 authorName.addEventListener("click", openMemberProfile);
 
-card.appendChild(profilePicture);
-card.appendChild(authorName);
+const authorDetails = document.createElement("div");
+
+authorDetails.style.display = "flex";
+authorDetails.style.flexDirection = "column";
+authorDetails.style.justifyContent = "center";
+
+authorDetails.appendChild(authorName);
+
+const authorConnieId = document.createElement("small");
+authorConnieId.textContent = author?.connie_id || "";
+authorConnieId.style.color = "#16834a";
+authorConnieId.style.fontSize = "11px";
+
+authorDetails.appendChild(authorConnieId);
+
+const authorHeader = document.createElement("div");
+authorHeader.style.display = "flex";
+authorHeader.style.alignItems = "center";
+authorHeader.style.gap = "10px";
+authorHeader.style.marginBottom = "12px";
+
+authorHeader.append(
+  profilePicture,
+  authorDetails
+);
+
+card.appendChild(authorHeader);
     const postMenuButton = document.createElement("button");
 postMenuButton.type = "button";
 postMenuButton.textContent = "⋮";
