@@ -807,11 +807,64 @@ async function loadMessageConnections() {
     if (!member) continue;
 
     const button = document.createElement("button");
-    button.type = "button";
-    button.textContent =
-      "🗨 " + member.full_name + " (@" + member.username + ")";
+button.type = "button";
 
-      button.addEventListener("click", async () => {
+button.style.display = "flex";
+button.style.alignItems = "center";
+button.style.gap = "10px";
+button.style.width = "100%";
+button.style.padding = "10px";
+button.style.textAlign = "left";
+button.style.borderRadius = "10px";
+button.style.border = "1px solid #ddd";
+button.style.background = "white";
+button.style.cursor = "pointer";
+
+const memberAvatar = document.createElement("img");
+memberAvatar.style.width = "42px";
+memberAvatar.style.height = "42px";
+memberAvatar.style.borderRadius = "50%";
+memberAvatar.style.objectFit = "cover";
+memberAvatar.style.backgroundColor = "#e5e5e5";
+memberAvatar.alt = "Member profile picture";
+
+if (member.avatar_path) {
+  const { data: signedImage } = await supabase.storage
+    .from("profile-pictures")
+    .createSignedUrl(member.avatar_path, 3600);
+
+  if (signedImage?.signedUrl) {
+    memberAvatar.src = signedImage.signedUrl;
+  }
+}
+
+const memberDetails = document.createElement("div");
+
+const memberName = document.createElement("div");
+memberName.textContent = member.full_name || "CONNIE Member";
+memberName.style.fontWeight = "bold";
+memberName.style.color = "#17243a";
+
+const memberUsername = document.createElement("div");
+memberUsername.textContent = "@" + (member.username || "");
+
+memberUsername.style.fontSize = "12px";
+memberUsername.style.color = "#16834a";
+
+const memberConnieId = document.createElement("div");
+memberConnieId.textContent = member.connie_id || "";
+memberConnieId.style.fontSize = "11px";
+memberConnieId.style.color = "#777";
+
+memberDetails.append(
+  memberName,
+  memberUsername,
+  memberConnieId
+);
+
+button.append(memberAvatar, memberDetails);
+
+button.addEventListener("click", async () => {
   selectedReceiverId = otherUserId;
 
   document.getElementById("messageStatus").textContent =
