@@ -2919,12 +2919,41 @@ if (requestsError) {
   for (const request of requests) {
     const { data: sender } = await supabase
       .from("member_directory")
-      .select("full_name, username, connie_id")
+      .select("full_name, username, connie_id, avatar_path")
       .eq("id", request.requester_id)
       .single();
 
     const card = document.createElement("div");
     card.className = "post-card";
+    const requestHeader = document.createElement("div");
+requestHeader.style.display = "flex";
+requestHeader.style.alignItems = "center";
+requestHeader.style.gap = "10px";
+requestHeader.style.marginBottom = "12px";
+
+const memberAvatar = document.createElement("img");
+memberAvatar.style.width = "44px";
+memberAvatar.style.height = "44px";
+memberAvatar.style.borderRadius = "50%";
+memberAvatar.style.objectFit = "cover";
+memberAvatar.style.backgroundColor = "#e5e5e5";
+memberAvatar.alt = "Member profile picture";
+
+if (sender?.avatar_path) {
+  const { data: signedImage } = await supabase.storage
+    .from("profile-pictures")
+    .createSignedUrl(sender.avatar_path, 3600);
+
+  if (signedImage?.signedUrl) {
+    memberAvatar.src = signedImage.signedUrl;
+  }
+}
+
+const memberDetails = document.createElement("div");
+memberDetails.append(name, username, connieId);
+
+requestHeader.append(memberAvatar, memberDetails);
+card.appendChild(requestHeader);
 
     const name = document.createElement("h3");
     name.textContent = sender?.full_name || "CONNIE Member";
