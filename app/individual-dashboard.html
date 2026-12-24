@@ -2339,14 +2339,55 @@ for (const reply of replies || []) {
   .eq("id", reply.user_id)
   .single();
 
-const replyAuthorId = document.createElement("p");
-replyAuthorId.textContent =
-  replyAuthor?.connie_id || "CONNIE Member";
+const replyAuthorId = document.createElement("div");
 
-replyAuthorId.style.fontSize = "11px";
-replyAuthorId.style.fontWeight = "bold";
-replyAuthorId.style.color = "#16834a";
-replyAuthorId.style.margin = "0 0 5px 0";
+replyAuthorId.style.display = "flex";
+replyAuthorId.style.alignItems = "center";
+replyAuthorId.style.gap = "9px";
+replyAuthorId.style.margin = "0 0 8px 0";
+
+const replyAuthorAvatar = document.createElement("img");
+replyAuthorAvatar.style.width = "36px";
+replyAuthorAvatar.style.height = "36px";
+replyAuthorAvatar.style.borderRadius = "50%";
+replyAuthorAvatar.style.objectFit = "cover";
+replyAuthorAvatar.style.backgroundColor = "#e5e5e5";
+replyAuthorAvatar.alt = "Member profile picture";
+
+if (replyAuthor?.avatar_path) {
+  const { data: signedImage } = await supabase.storage
+    .from("profile-pictures")
+    .createSignedUrl(replyAuthor.avatar_path, 3600);
+
+  if (signedImage?.signedUrl) {
+    replyAuthorAvatar.src = signedImage.signedUrl;
+  }
+}
+
+const replyAuthorDetails = document.createElement("div");
+
+const replyAuthorName = document.createElement("div");
+replyAuthorName.textContent =
+  replyAuthor?.full_name || "CONNIE Member";
+replyAuthorName.style.fontSize = "13px";
+replyAuthorName.style.fontWeight = "bold";
+replyAuthorName.style.color = "#17243a";
+
+const replyAuthorConnieId = document.createElement("div");
+replyAuthorConnieId.textContent =
+  replyAuthor?.connie_id || "";
+replyAuthorConnieId.style.fontSize = "11px";
+replyAuthorConnieId.style.color = "#16834a";
+
+replyAuthorDetails.append(
+  replyAuthorName,
+  replyAuthorConnieId
+);
+
+replyAuthorId.append(
+  replyAuthorAvatar,
+  replyAuthorDetails
+);
   replyCard.style.position = "relative";
 
   const replyText = document.createElement("p");
