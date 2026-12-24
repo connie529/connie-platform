@@ -800,7 +800,7 @@ async function loadMessageConnections() {
 
     const { data: member } = await supabase
       .from("member_directory")
-      .select("full_name, username")
+      .select("full_name, username, connie_id, avatar_path")
       .eq("id", otherUserId)
       .single();
 
