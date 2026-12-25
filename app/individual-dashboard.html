@@ -3058,12 +3058,40 @@ if (acceptedError) {
 
     const username = document.createElement("p");
     username.textContent = "@" + (member?.username || "");
+const connieId = document.createElement("p");
+connieId.textContent = "CONNIE ID: " + (member?.connie_id || "");
 
-    const connieId = document.createElement("p");
-    connieId.textContent = "CONNIE ID: " + (member?.connie_id || "");
+const connectionHeader = document.createElement("div");
+connectionHeader.style.display = "flex";
+connectionHeader.style.alignItems = "center";
+connectionHeader.style.gap = "10px";
 
-    card.append(name, username, connieId);
-    myConnections.appendChild(card);
+const memberAvatar = document.createElement("img");
+memberAvatar.style.width = "44px";
+memberAvatar.style.height = "44px";
+memberAvatar.style.borderRadius = "50%";
+memberAvatar.style.objectFit = "cover";
+memberAvatar.style.backgroundColor = "#e5e5e5";
+memberAvatar.alt = "Member profile picture";
+
+if (member?.avatar_path) {
+  const { data: signedImage } = await supabase.storage
+    .from("profile-pictures")
+    .createSignedUrl(member.avatar_path, 3600);
+
+  if (signedImage?.signedUrl) {
+    memberAvatar.src = signedImage.signedUrl;
+  }
+}
+
+const memberDetails = document.createElement("div");
+memberDetails.append(name, username, connieId);
+
+connectionHeader.append(memberAvatar, memberDetails);
+card.append(connectionHeader);
+
+myConnections.appendChild(card);
+    
   }
 }
 
