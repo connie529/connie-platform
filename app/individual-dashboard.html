@@ -3016,7 +3016,7 @@ acceptButton.addEventListener("click", async () => {
       card.textContent = "Connection request declined.";
     });
 
-    card.append(name, username, connieId, acceptButton, declineButton);
+    card.append(acceptButton, declineButton);
     incomingRequests.appendChild(card);
   }
 }
@@ -3046,7 +3046,7 @@ if (acceptedError) {
 
     const { data: member } = await supabase
       .from("member_directory")
-      .select("full_name, username, connie_id")
+      .select("full_name, username, connie_id, avatar_path")
       .eq("id", otherUserId)
       .single();
 
