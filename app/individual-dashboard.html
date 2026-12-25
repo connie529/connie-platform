@@ -533,8 +533,14 @@ body {
   class="floating-post-button">+</button>
   
 <div class="post-composer" style="background:transparent; border:none; padding:12px 0;">
+  <div id="composerExpanded" style="display:none;">
+  <textarea id="postContent" placeholder="What's on your mind?" style="width:100%; min-height:100px; border:0; outline:none;"></textarea>
+
   <button type="button" id="chooseMediaButton">
-  📷 Add Photo or Video
+    📷 Add Photo or Video
+  </button>
+
+  <input type="file" id="postMedia" accept="image/*,video/*" hidden>
   </button>
   <h3>Share something with your community</h3>
 
