@@ -529,6 +529,20 @@ body {
 
 <section class="feed" id="homeSection">
   <h2>🏠 CONNIE Home Feed</h2>
+    <div class="home-search">
+  <span>🔍</span>
+  <input
+    type="search"
+    id="globalSearch"
+    placeholder="Search members, posts, businesses..."
+    autocomplete="off"
+  >
+  <button type="button" id="globalSearchButton">
+    Search
+  </button>
+  </div>
+  <div id="globalSearchResults" style="display:none;">
+  </div>
 <button type="button" id="composerPrompt"
   class="floating-post-button">+</button>
   
@@ -543,21 +557,6 @@ body {
   <input type="file" id="postMedia" accept="image/*,video/*" hidden>
   </button>
   <h3>Share something with your community</h3>
-
-  <div class="home-search">
-  <span>🔍</span>
-  <input
-    type="search"
-    id="globalSearch"
-    placeholder="Search members, posts, businesses..."
-    autocomplete="off"
-  >
-  <button type="button" id="globalSearchButton">
-    Search
-  </button>
-  </div>
-  <div id="globalSearchResults" style="display:none;">
-  </div>
 
   <div id="composerExpanded" style="display:none;">
     <textarea id="postContent" placeholder="What's on your mind?" style="width:100%; min-height:100px; border:0; outline:none;"></textarea>
