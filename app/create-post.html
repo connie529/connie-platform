@@ -111,21 +111,24 @@
 
   <p id="postMessage" role="status"></p>
 
-<script>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+
 let selectedMediaFile = null;
 let mediaObjectUrl = null;
 
 const mediaPreview = document.getElementById("mediaPreview");
 const postMessage = document.getElementById("postMessage");
+const postContent = document.getElementById("postContent");
+const createPostButton = document.getElementById("createPostButton");
 
 const request = indexedDB.open("conniePostDraft", 1);
 
 request.onsuccess = () => {
   const db = request.result;
-
   const transaction = db.transaction("media", "readonly");
-  const store = transaction.objectStore("media");
-  const getRequest = store.get("selectedMedia");
+  const getRequest = transaction.objectStore("media").get("selectedMedia");
 
   getRequest.onsuccess = () => {
     selectedMediaFile = getRequest.result;
@@ -138,14 +141,11 @@ request.onsuccess = () => {
     mediaObjectUrl = URL.createObjectURL(selectedMediaFile);
 
     const preview = document.createElement(
-      selectedMediaFile.type.startsWith("image/")
-        ? "img"
-        : "video"
+      selectedMediaFile.type.startsWith("image/") ? "img" : "video"
     );
 
     preview.src = mediaObjectUrl;
     preview.controls = selectedMediaFile.type.startsWith("video/");
-
     mediaPreview.appendChild(preview);
   };
 
@@ -155,6 +155,96 @@ request.onsuccess = () => {
 request.onerror = () => {
   postMessage.textContent = "Could not load selected media.";
 };
+
+createPostButton.addEventListener("click", async () => {
+  const content = postContent.value.trim();
+
+  if (!content && !selectedMediaFile) {
+    postMessage.textContent = "Please write something or select media.";
+    return;
+  }
+
+  createPostButton.disabled = true;
+  postMessage.textContent = "Publishing your post...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabase.auth.getUser();
+
+    if (authError || !user) {
+      postMessage.textContent = "Please log in again.";
+      return;
+    }
+
+    let mediaUrl = null;
+    let mediaType = null;
+
+    if (selectedMediaFile) {
+      postMessage.textContent = "Uploading your media...";
+
+      const safeFileName = selectedMediaFile.name
+        .replace(/[^a-zA-Z0-9._-]/g, "_");
+
+      const filePath =
+        `${user.id}/${Date.now()}-${safeFileName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("post-media")
+        .upload(filePath, selectedMediaFile, {
+          contentType: selectedMediaFile.type,
+          upsert: false
+        });
+
+      if (uploadError) {
+        throw uploadError;
+      }
+
+      const { data: publicData } = supabase.storage
+        .from("post-media")
+        .getPublicUrl(filePath);
+
+      mediaUrl = publicData.publicUrl;
+      mediaType = selectedMediaFile.type.startsWith("image/")
+        ? "image"
+        : "video";
+    }
+
+    const { error } = await supabase
+      .from("posts")
+      .insert({
+        user_id: user.id,
+        content: content,
+        media_url: mediaUrl,
+        media_type: mediaType
+      });
+
+    if (error) throw error;
+
+    const db = await new Promise((resolve, reject) => {
+      const openRequest = indexedDB.open("conniePostDraft", 1);
+      openRequest.onsuccess = () => resolve(openRequest.result);
+      openRequest.onerror = () => reject(openRequest.error);
+    });
+
+    const transaction = db.transaction("media", "readwrite");
+    transaction.objectStore("media").delete("selectedMedia");
+
+    transaction.oncomplete = () => {
+      db.close();
+      postMessage.textContent = "Your post was published! 💚";
+      window.location.href = "individual-dashboard.html";
+    };
+
+  } catch (error) {
+    postMessage.textContent = "Could not publish: " + error.message;
+    createPostButton.disabled = false;
+  }
+});
+
+document.getElementById("closeComposer").addEventListener("click", () => {
+  window.location.href = "individual-dashboard.html";
+});
 </script>
+  
 </body>
 </html>
