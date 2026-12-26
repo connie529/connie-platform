@@ -111,5 +111,54 @@
 
   <p id="postMessage" role="status"></p>
 
+<script>
+let selectedMediaFile = null;
+let mediaObjectUrl = null;
+
+const mediaPreview = document.getElementById("mediaPreview");
+const postMessage = document.getElementById("postMessage");
+
+const request = indexedDB.open("conniePostDraft", 1);
+
+request.onsuccess = () => {
+  const db = request.result;
+
+  const transaction = db.transaction("media", "readonly");
+  const store = transaction.objectStore("media");
+  const getRequest = store.get("selectedMedia");
+
+  getRequest.onsuccess = () => {
+    selectedMediaFile = getRequest.result;
+
+    if (!selectedMediaFile) {
+      postMessage.textContent = "No media selected.";
+      return;
+    }
+
+    mediaObjectUrl = URL.createObjectURL(selectedMediaFile);
+
+    const preview = document.createElement(
+      selectedMediaFile.type.startsWith("image/")
+        ? "img"
+        : "video"
+    );
+
+    preview.src = mediaObjectUrl;
+    preview.controls = selectedMediaFile.type.startsWith("video/");
+
+    mediaPreview.appendChild(preview);
+  };
+
+  transaction.oncomplete = () => db.close();
+};
+
+request.onerror = () => {
+  postMessage.textContent = "Could not load selected media.";
+};
+</script>
+</body>
+</html>
+
+  
 </body>
 </html>
