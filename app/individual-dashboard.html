@@ -1242,26 +1242,44 @@ uploadProfilePicture.addEventListener("click", async () => {
     postMedia.click();
   });
 
-  postMedia.addEventListener("change", () => {
-    const file = postMedia.files[0];
-    mediaPreview.innerHTML = "";
+  
+postMedia.addEventListener("change", async () => {
+  const file = postMedia.files[0];
 
-    if (!file) return;
+  if (!file) return;
 
-    const preview = document.createElement(
-      file.type.startsWith("image/") ? "img" : "video"
-    );
+  const request = indexedDB.open("conniePostDraft", 1);
 
-    preview.src = URL.createObjectURL(file);
-    preview.style.maxWidth = "100%";
-    preview.style.maxHeight = "300px";
+  request.onupgradeneeded = () => {
+    const db = request.result;
 
-    if (file.type.startsWith("video/")) {
-      preview.controls = true;
+    if (!db.objectStoreNames.contains("media")) {
+      db.createObjectStore("media");
     }
+  };
 
-    mediaPreview.appendChild(preview);
-  });
+  request.onsuccess = () => {
+    const db = request.result;
+
+    const transaction = db.transaction("media", "readwrite");
+
+    transaction.objectStore("media").put(file, "selectedMedia");
+
+    transaction.oncomplete = () => {
+      db.close();
+      window.location.href = "create-post.html";
+    };
+
+    transaction.onerror = () => {
+      db.close();
+      alert("Could not prepare your media. Please try again.");
+    };
+  };
+
+  request.onerror = () => {
+    alert("Could not open media storage. Please try again.");
+  };
+});
   
 
   const createPostButton =
